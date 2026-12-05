@@ -34,9 +34,16 @@ def verify(session, policy):
                 complete = False
                 continue
             delta = current.start_ms - previous.end_ms
-            excessive = delta > policy.max_response_ms if rule == "response_delay" else -delta > policy.max_overlap_ms
+            if rule == "overlap":
+                if delta < 0 and current.end_ms is None:
+                    complete = False
+                    continue
+                value = max(0,min(previous.end_ms,current.end_ms)-current.start_ms) if delta < 0 else 0
+                excessive = value > policy.max_overlap_ms
+            else:
+                value = delta
+                excessive = value > policy.max_response_ms
             if excessive:
-                value = delta if rule == "response_delay" else -delta
                 findings.append(Finding(rule, "medium", "confirmed",
                     f"Observed {rule.replace('_', ' ')} of {value} ms exceeds configured threshold.",
                     (EvidenceRef("turn", previous.turn_id), EvidenceRef("turn", current.turn_id))))

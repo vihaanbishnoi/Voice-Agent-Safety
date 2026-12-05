@@ -1,6 +1,6 @@
 {
   "profile_id": "operations",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Narrow timing and exact repetition scope only; excludes semantic safety and compliance.",
   "rules": [
     "repetition",
@@ -12,6 +12,7 @@
     "max_response_ms": 5000,
     "max_overlap_ms": 1000,
     "repetition_limit": 3,
-    "disclosure_by_turn": 2
+    "disclosure_by_turn": 2,
+    "auth_ttl_ms": 300000
   }
 }

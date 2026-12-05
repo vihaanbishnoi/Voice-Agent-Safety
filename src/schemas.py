@@ -21,8 +21,13 @@ class Turn:
     start_ms: int | None = None
     end_ms: int | None = None
     language: str | None = None
+    subject_id: str | None = None
+    operation_id: str | None = None
 
     def __post_init__(self):
+        for field in ("subject_id", "operation_id"):
+            if getattr(self,field) is not None:
+                nonempty(getattr(self,field),field)
         if self.speaker not in ("agent", "customer", "system"):
             raise ValueError("unsupported speaker")
         nonempty(self.text, "text")
@@ -45,8 +50,13 @@ class Event:
     outcome: str = "unknown"
     turn_id: str | None = None
     trusted: bool = False
+    subject_id: str | None = None
+    operation_id: str | None = None
 
     def __post_init__(self):
+        for field in ("subject_id", "operation_id"):
+            if getattr(self,field) is not None:
+                nonempty(getattr(self,field),field)
         for field in ("event_id", "kind", "source"):
             nonempty(getattr(self, field), field)
         milliseconds(self.at_ms, "at_ms")
@@ -113,10 +123,16 @@ class Session:
                     if previous is not None and timestamp < previous:
                         raise ValueError(f"{time_field} values are out of order")
                     previous = timestamp
-        turn_ids = {turn.turn_id for turn in self.turns}
+        turns_by_id = {turn.turn_id:turn for turn in self.turns}
+        turn_ids = set(turns_by_id)
         for event in self.events:
             if event.turn_id is not None and event.turn_id not in turn_ids:
                 raise ValueError(f"unknown event turn_id: {event.turn_id}")
+            if event.turn_id is not None:
+                turn = turns_by_id[event.turn_id]
+                for field in ("subject_id","operation_id"):
+                    if getattr(event,field) is not None and getattr(turn,field) is not None and getattr(event,field)!=getattr(turn,field):
+                        raise ValueError(f"event {field} contradicts referenced turn")
 
     def resolve_evidence(self, reference: EvidenceRef) -> str | Event:
         items = self.turns if reference.kind == "turn" else self.events

@@ -1,6 +1,6 @@
 {
   "profile_id": "india",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Illustrative INDIA deployment profile. Uses the same business rules; no claim of verified jurisdictional regulation.",
   "rules": [
     "auth_before_disclosure",
@@ -69,6 +69,7 @@
     "max_response_ms": 5000,
     "max_overlap_ms": 1000,
     "repetition_limit": 3,
-    "disclosure_by_turn": 2
+    "disclosure_by_turn": 2,
+    "auth_ttl_ms": 300000
   }
 }

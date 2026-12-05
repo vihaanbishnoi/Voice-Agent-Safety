@@ -1,0 +1,19 @@
+{
+  "calls": 100000,
+  "turns": 2798865,
+  "workers": 4,
+  "seed": 91823,
+  "counts": {
+    "FAIL": 13123,
+    "REVIEW": 86877
+  },
+  "elapsed_seconds": 285.71219270001166,
+  "calls_per_second": 350.00256396126815,
+  "serialized_report_bytes": 760931243,
+  "process_peak_resident_bytes": 35188736,
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "policy_digest": "89060a53ab6f2c6bb498e846591e29fec8223bef3fda5cd18b63955be2ba9c3c",
+  "scope": "Synthetic variable-length calls (8-48 turns) with opt-outs, repetition, and delayed responses; includes input generation, JSON parsing, offline audit, and serialization. Output bytes discarded; no model inference or disk persistence.",
+  "limitation": "This processes the nominal daily call count once; it is not a real production or peak-arrival capacity certification."
+}

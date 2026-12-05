@@ -27,6 +27,7 @@ class Policy:
     max_overlap_ms: int
     repetition_limit: int
     disclosure_by_turn: int
+    auth_ttl_ms: int = 300000
 
 
 def load_policy(path: Path) -> Policy:
@@ -64,7 +65,7 @@ def load_policy(path: Path) -> Policy:
         patterns.append((item["kind"], item["speaker"], item["regex"]))
     thresholds = raw.get("thresholds", {})
     defaults = {"max_response_ms": 5000, "max_overlap_ms": 1000,
-                "repetition_limit": 3, "disclosure_by_turn": 2}
+                "repetition_limit": 3, "disclosure_by_turn": 2, "auth_ttl_ms": 300000}
     if not isinstance(thresholds, dict) or set(thresholds) - set(defaults):
         raise ValueError("unknown threshold")
     defaults.update(thresholds)

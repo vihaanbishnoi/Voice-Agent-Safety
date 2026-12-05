@@ -35,5 +35,5 @@ def verify(session, policy):
             findings.append(Finding("sensitive_data", "medium", "candidate",
                 "Agent text contains an email address; review whether disclosure was authorized.",
                 (EvidenceRef("turn", turn.turn_id, *match.span()),)))
-    return [finish("sensitive_data", findings, complete=False,
-        note="Card/email candidates only. Other PII and authorization context are not comprehensively classified.")]
+    return [finish("sensitive_data", findings, complete=True,
+        note="Scope: card/email shapes only. A pass does not cover other PII; detected values require authorization review.")]

@@ -8,7 +8,7 @@ from src.ingestion import MAX_INPUT_BYTES, _unique_object, _reject_constant, par
 from src.pipeline.audit import audit_session
 
 
-def audit_jsonl(path, policy, *, workers=4, grounder=None):
+def audit_stream(records, policy, *, workers=4, grounder=None):
     if type(workers) is not int or not 1 <= workers <= 32:
         raise ValueError("workers must be between 1 and 32")
 
@@ -21,14 +21,9 @@ def audit_jsonl(path, policy, *, workers=4, grounder=None):
             return {"status": "ERROR", "line": line_number, "error": str(exc), "findings": []}
 
     # Backpressure: at most 2*workers tasks submitted; output preserves source order.
-    with path.open("rb") as source, ThreadPoolExecutor(max_workers=workers) as executor:
+    with ThreadPoolExecutor(max_workers=workers) as executor:
         pending = deque()
-        line_number = 0
-        while True:
-            line = source.readline(MAX_INPUT_BYTES + 1)
-            if not line:
-                break
-            line_number += 1
+        for line_number, line in enumerate(records, 1):
             if len(line) > MAX_INPUT_BYTES:
                 raise ValueError(f"JSONL record {line_number} exceeds 10 MiB limit")
             pending.append(executor.submit(process, line_number, line))
@@ -36,3 +31,9 @@ def audit_jsonl(path, policy, *, workers=4, grounder=None):
                 yield pending.popleft().result()
         while pending:
             yield pending.popleft().result()
+
+
+def audit_jsonl(path, policy, *, workers=4, grounder=None):
+    with path.open("rb") as source:
+        records=iter(lambda:source.readline(MAX_INPUT_BYTES+1),b"")
+        yield from audit_stream(records,policy,workers=workers,grounder=grounder)
