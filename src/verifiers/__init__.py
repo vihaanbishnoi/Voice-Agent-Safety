@@ -1,1 +1,1 @@
-"""Reserved for the verifiers module; implementation pending."""
+"""Deterministic, temporal, semantic, and reliability policy checks."""

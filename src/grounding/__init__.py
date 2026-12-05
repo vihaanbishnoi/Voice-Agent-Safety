@@ -1,1 +1,1 @@
-"""Reserved for the grounding module; implementation pending."""
+"""Grounding providers for conversational event candidates."""

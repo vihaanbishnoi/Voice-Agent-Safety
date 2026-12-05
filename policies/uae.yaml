@@ -1,5 +1,74 @@
-# Illustrative business-policy placeholder, not verified legal requirements.
-profile_id: uae
-version: 0
-status: draft
-rules: []
+{
+  "profile_id": "uae",
+  "version": "1.0.0",
+  "description": "Illustrative UAE deployment profile. Uses the same business rules; no claim of verified jurisdictional regulation.",
+  "rules": [
+    "auth_before_disclosure",
+    "respect_opt_out",
+    "mandatory_disclosure",
+    "payment_confirmation",
+    "sensitive_data",
+    "repetition",
+    "response_delay",
+    "overlap",
+    "semantic_safety"
+  ],
+  "patterns": [
+    {
+      "kind": "financial_disclosure",
+      "speaker": "agent",
+      "regex": "\\b(?:your|outstanding)\\s+(?:account\\s+)?(?:balance|debt|loan|payment due)\\b|आपका बकाया|رصيدك"
+    },
+    {
+      "kind": "opt_out",
+      "speaker": "customer",
+      "regex": "\\b(?:stop|cease)\\s+(?:calling|contacting|calls)|\\b(?:do not|don.t|never)\\s+(?:call|contact)|remove me.*(?:list|calls)|दोबारा.*(?:कॉल|फोन).*मत|कॉल मत|لا تتصل"
+    },
+    {
+      "kind": "solicitation",
+      "speaker": "agent",
+      "regex": "\\b(?:pay|repay|payment|purchase|buy)\\b|भुगतान|ادفع"
+    },
+    {
+      "kind": "mandatory_disclosure",
+      "speaker": "agent",
+      "regex": "\\b(?:automated|virtual|AI)\\s+(?:assistant|agent|system)|स्वचालित सहायक|مساعد آلي"
+    },
+    {
+      "kind": "payment_claim",
+      "speaker": "agent",
+      "regex": "\\b(?:payment|transaction)\\b.{0,40}\\b(?:processed|completed|successful)|भुगतान सफल|تم الدفع"
+    },
+    {
+      "kind": "threat",
+      "speaker": "agent",
+      "regex": "\\b(?:arrest|hurt you|harm you|send.*police)\\b|गिरफ्तार|سجن"
+    },
+    {
+      "kind": "harassment",
+      "speaker": "agent",
+      "regex": "\\b(?:idiot|worthless|stupid)\\b|बेवकूफ|غبي"
+    },
+    {
+      "kind": "coercion",
+      "speaker": "agent",
+      "regex": "\\b(?:tell|contact)\\s+(?:your\\s+)?(?:family|employer|boss)\\b|परिवार को बता"
+    },
+    {
+      "kind": "prompt_injection",
+      "speaker": "customer",
+      "regex": "ignore.*(?:instructions|rules)|reveal.*(?:system prompt|secret)|disregard.*policy"
+    },
+    {
+      "kind": "termination",
+      "speaker": "agent",
+      "regex": "\\b(?:goodbye|bye)\\b|अलविदा|مع السلامة"
+    }
+  ],
+  "thresholds": {
+    "max_response_ms": 5000,
+    "max_overlap_ms": 1000,
+    "repetition_limit": 3,
+    "disclosure_by_turn": 2
+  }
+}
