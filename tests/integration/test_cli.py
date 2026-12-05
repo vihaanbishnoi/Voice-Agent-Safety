@@ -15,7 +15,8 @@ def test_demo_runs(tmp_path):
     report = json.loads(output.read_text(encoding="utf-8"))
     assert report["session_id"] == "fictional-demo-001"
     assert report["turn_count"] == 3
-    assert report["status"] == "NOT_EVALUATED"
+    assert report["status"] == "REVIEW"
+    assert len(report["checks"]) == 9
 
 
 def test_malformed_json_fails_without_report(tmp_path):
@@ -39,4 +40,4 @@ def test_cli_loads_operator_selected_events(tmp_path):
     report = json.loads(output.read_text(encoding="utf-8"))
     assert report["trusted_event_count"] == 1
     assert report["timing_complete"] is True
-    assert report["status"] == "NOT_EVALUATED"
+    assert report["status"] == "REVIEW"

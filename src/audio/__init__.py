@@ -1,1 +1,1 @@
-"""Reserved for the audio module; implementation pending."""
+"""Optional PCM audio signal analysis."""
