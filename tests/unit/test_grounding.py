@@ -39,7 +39,7 @@ def test_model_outage_is_review_not_pass(monkeypatch):
     assert report['grounding']['all_turns_classified'] is False
 
 
-def test_valid_model_response_preserves_baseline_signals(monkeypatch):
+def test_valid_model_response_can_correct_baseline_false_positives(monkeypatch):
     class Reply:
         def __enter__(self): return self
         def __exit__(self,*args): pass
@@ -48,4 +48,4 @@ def test_valid_model_response_preserves_baseline_signals(monkeypatch):
     monkeypatch.setattr('src.grounding.ollama.urlopen',lambda *a,**k:Reply())
     grounding = OllamaGrounder('test').ground(SESSION,POLICY)
     assert grounding.complete
-    assert any(f.kind == 'opt_out' for f in grounding.facts)
+    assert not grounding.facts

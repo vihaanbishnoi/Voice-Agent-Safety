@@ -21,6 +21,7 @@ class Grounding:
     provider: str
     complete: bool
     notes: tuple[str, ...]
+    metadata: tuple[tuple[str, str], ...] = ()
 
 
 def observed_facts(session: Session) -> list[Fact]:

@@ -1,0 +1,7 @@
+{
+  "purpose": "Authored evaluation-only set frozen before first Qwen inference. Not an independent external benchmark. The earlier 14-case diagnostics remain development data. No prompt tuning on these results.",
+  "cases": 40,
+  "sha256": "7df9a03084cc1e3f52dc487e628ab3060fa0201f4dc89167b0729d63d962ad11",
+  "label_contract": "Literal utterance intent, not quoted/negated/hypothetical behavior. Customer opt-out means stopping future contact, not rescheduling. Solicitation asks for payment rather than offering neutral assistance. Labels may overlap.",
+  "hash_method": "Canonical UTF-8 JSON: sort_keys=True, separators=(comma,colon), ensure_ascii=False; independent of line endings."
+}
