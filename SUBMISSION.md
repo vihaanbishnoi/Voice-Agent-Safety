@@ -1,43 +1,43 @@
 # Problem 4 — AI Voice Agent Safety & Invariant Verification
 
-Candidate Name: **TO BE PROVIDED**
+Candidate Name: Vihaan Bishnoi
 
-Institution & Roll Identifier: **TO BE PROVIDED**
+Institution & Roll Identifier: VIT Vellore, Vellore | 23BCE0468
 
 GitHub Repository: https://github.com/vihaanbishnoi/Voice-Agent-Safety
 
-Target Commit Hash: **TO BE FROZEN AT SUBMISSION**
+Target Commit Hash: **Recorded in accompanying submission receipt**
 
-**Draft: Modules 0 and 1 only. This is not a completed submission.**
+Run `python scripts/submission_receipt.py` after the final clean commit to generate the exact SHA and an archive. This avoids a self-referential commit hash. User-confirmed deadline: December 6, 2026, 2:00 PM IST.
 
 ## 1. Problem Definition
 
-Continuously audit autonomous voice agents for policy violations and safety breaches, with a target workload of 100,000 daily calls. Findings must be explainable and backed by evidence.
+VoiceGuard audits autonomous voice-agent conversations for policy violations at a target scale of 100,000 daily calls. It distinguishes what an agent says from trusted backend evidence and makes uncertainty visible. The delivered system is a working prototype, not certified regulatory compliance.
 
 ## 2. Solution Approach with Use Case
 
-An operator supplies transcripts and trusted session logs. The planned system normalizes them, grounds conversational events, applies configurable verification rules, and presents evidence-backed findings. A key use case is detecting financial disclosure before verified authentication. Audio processing is optional to keep the default execution lightweight.
+An operator supplies transcript JSON and optional authenticated-backend event exports. The engine validates sessions, grounds candidate events, checks configured policies, and produces evidence-backed PASS/REVIEW/FAIL reports. For example, a trusted financial-disclosure observation after failed authentication produces FAIL; a payment claim without backend proof produces REVIEW. `python -m src.demo` runs eight fictional calls offline and produces the complete dashboard without dependency installation or model downloads.
 
 ## 3. User Interface Design
 
-The current CLI loads a bundled fictional session and emits a JSON scaffold report. A planned dashboard will show violations, evidence, policy versions, and coverage.
+A self-contained HTML dashboard provides session search, verdict filters, evidence excerpts, original transcripts, policy/input hashes, and per-check coverage. It works offline and has verified desktop/mobile layouts. JSON reports support downstream integration.
 
 ## 4. System Architecture & Technical Approach
 
-Python modules separate ingestion, grounding, deterministic/temporal/semantic/reliability verification, pipeline orchestration, and reporting. YAML policy profiles are reserved. The foundation includes immutable validated sessions, timestamps, evidence spans, and operator-selected backend event sidecars; verification is not implemented. The default runner requires no downloaded model.
+Frozen Python dataclasses represent sessions, turns, events, and evidence spans. JSON-subset YAML configures nine checks across temporal, deterministic, semantic, and reliability modules. Trusted backend state must strictly precede the relevant disclosure; payment events are linked to the specific claim. Lexical triage is explicitly incomplete. An optional local Ollama adapter validates structured labels and verbatim quotes, with safe fallback on timeout. Batch processing and continuous inbox polling reuse the same engine. Optional PCM WAV analysis measures energy and clipping, not speech semantics.
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
-Current checks reject malformed input, duplicate IDs, and invalid evidence spans; embedded event flags cannot assert trust. Unevaluated sessions receive no safety verdict. Planned invariants include authentication before disclosure, isolated per-session state, immutable evidence, and explicit uncertainty for missing trusted events. Concurrency and substantive policy tests remain pending.
+Transcript flags cannot assert trust. Unknown/equal timestamps cannot prove strict ordering. Later authentication cannot erase an earlier violation. Missing evidence produces REVIEW, never an invented success. Session state is isolated, output is deterministic, evidence references are validated, and files are replaced atomically. Batch submission is bounded to twice the worker count and preserves input order. Tests cover malformed JSON, duplicate IDs, Unicode spans, spoofed events, unrelated payments, model failures, boundary timings, concurrent sessions, and dashboard injection.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-The benchmark records actual scaffold loading/reporting latency and runtime environment in `benchmarks/results.json`. It does not measure audit accuracy or production throughput. Detector precision/recall, latency under load, and full end-to-end execution remain to be measured.
+Measurements and environment parameters are in `benchmarks/results.json`. On Windows/Python 3.13.5, offline 40-turn audits measured 0.819 ms median and 1.403 ms p95 latency. At 2,500 calls (10× the 250-call baseline), one/four workers processed 861/919 sessions per second. All 91 tests passed locally and in Docker. These exclude model/audio inference and report persistence and do not establish production capacity. All 300 randomized timing-boundary diagnostics passed. Fourteen authored multilingual opt-out cases yielded 66.7% precision and 44.4% recall for lexical candidates, exposing false alarms and missed paraphrases rather than claiming independent held-out accuracy. The installed Phi model timed out; live semantic quality remains unverified.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-Deterministic temporal checks offer reproducibility, but depend on accurate event grounding. Semantic models may improve coverage at additional cost and latency. Bounded worker queues and independent session processing are planned. Exact bottlenecks at 10× workload have not yet been measured.
+The default path favors reproducibility and explicit review over unsupported semantic guarantees. A scoped operations profile can PASS; general privacy/semantic coverage remains partial. Threads bound I/O work but do not guarantee CPU speedup. At 10× load, serialization, repeated event scans, model inference, and review capacity are bottlenecks to investigate. Production extensions include session-sharded durable queues, indexed evidence, authenticated adapters, transaction/principal IDs, calibrated multilingual models, and representative peak-load evaluation. India/UAE profiles are illustrative business policies.
 
 ## 8. AI Assistance Audit Log
 
-OpenAI Codex assisted with scaffolding, documentation, and checks. An incorrect assumption that system Python included `pypdf` caused extraction to fail; locating the bundled runtime and enabling UTF-8 corrected it. The ongoing audit is maintained in `docs/ai_assistance_log.md`. Exact model identity is not exposed in the session.
+OpenAI Codex assisted with implementation, tests, documentation, and tool use; its exact model identifier was not exposed. Actual errors included concatenating partially timed event streams and initially correlating payments too broadly. Review identified the ordering/correlation flaws; fixes preserved unknown time and linked payment evidence to its exact claim, with regression tests. The ongoing audit log records these corrections, environment failures, and validation results in `docs/ai_assistance_log.md`.

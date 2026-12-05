@@ -1,13 +1,44 @@
 {
-  "scope": "scaffold JSON loading and summary only; no safety verification",
+  "scope": "Offline lexical grounding + all nine general-policy checks + JSON serialization. No model or audio inference.",
   "python": "3.13.5",
   "platform": "Windows-11-10.0.26300-SP0",
-  "iterations": 1000,
-  "sample_turns": 3,
-  "workload": "single process; repeated bundled sample; filesystem cache may be warm",
-  "latency_ms": {
-    "median": 4.8651499091647565,
-    "p95": 8.936000056564808,
-    "p99": 10.967300040647388
-  }
+  "logical_cpus": 12,
+  "policy_digest": "57824cce075c1237b05b770aec3838a40211251eeb510259bfbea388b993cccb",
+  "source_digest": "30f53b84887bb0b3e9857eb14c4bdda50dcf53b042758c1fd1465f863b03c27b",
+  "turns_per_session": 40,
+  "assumptions": "Synthetic repeated-shape English conversations; warm filesystem cache; no network or disk report persistence. Thread workers, not processes.",
+  "serial_latency_ms": {
+    "median": 0.8185499464161694,
+    "p95": 1.4034999767318368,
+    "p99": 2.5846000062301755
+  },
+  "workloads": [
+    {
+      "sessions": 250,
+      "workers": 1,
+      "elapsed_seconds": 0.27697300002910197,
+      "sessions_per_second": 902.6150562463927
+    },
+    {
+      "sessions": 250,
+      "workers": 4,
+      "elapsed_seconds": 0.24526850006077439,
+      "sessions_per_second": 1019.2911031708238
+    },
+    {
+      "sessions": 2500,
+      "workers": 1,
+      "elapsed_seconds": 2.902189200045541,
+      "sessions_per_second": 861.4186835099415
+    },
+    {
+      "sessions": 2500,
+      "workers": 4,
+      "elapsed_seconds": 2.720272900070995,
+      "sessions_per_second": 919.0254404014956
+    }
+  ],
+  "python_tracemalloc_peak_bytes": 383103,
+  "target_average_calls_per_second": 1.1574074074074074,
+  "limitations": "Average target excludes peak arrivals. Synthetic throughput does not establish production capacity. Tracemalloc excludes native memory and is measured in a separate run."
 }

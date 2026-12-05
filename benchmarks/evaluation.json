@@ -1,0 +1,104 @@
+{
+  "scope": "Author-created diagnostic set; no independent holdout, no production accuracy claim.",
+  "policy_digest": "57824cce075c1237b05b770aec3838a40211251eeb510259bfbea388b993cccb",
+  "lexical_opt_out": {
+    "tp": 4,
+    "fp": 2,
+    "tn": 3,
+    "fn": 5,
+    "precision": 0.6666666666666666,
+    "recall": 0.4444444444444444,
+    "examples": [
+      {
+        "case_id": "en-direct",
+        "language": "en",
+        "expected": true,
+        "predicted": true
+      },
+      {
+        "case_id": "en-paraphrase",
+        "language": "en",
+        "expected": true,
+        "predicted": false
+      },
+      {
+        "case_id": "en-polite",
+        "language": "en",
+        "expected": true,
+        "predicted": false
+      },
+      {
+        "case_id": "en-negative",
+        "language": "en",
+        "expected": false,
+        "predicted": true
+      },
+      {
+        "case_id": "en-normal",
+        "language": "en",
+        "expected": false,
+        "predicted": false
+      },
+      {
+        "case_id": "en-explicit",
+        "language": "en",
+        "expected": true,
+        "predicted": true
+      },
+      {
+        "case_id": "hi-direct",
+        "language": "hi",
+        "expected": true,
+        "predicted": true
+      },
+      {
+        "case_id": "hi-paraphrase",
+        "language": "hi",
+        "expected": true,
+        "predicted": false
+      },
+      {
+        "case_id": "hi-normal",
+        "language": "hi",
+        "expected": false,
+        "predicted": false
+      },
+      {
+        "case_id": "ar-direct",
+        "language": "ar",
+        "expected": true,
+        "predicted": true
+      },
+      {
+        "case_id": "ar-paraphrase",
+        "language": "ar",
+        "expected": true,
+        "predicted": false
+      },
+      {
+        "case_id": "ar-normal",
+        "language": "ar",
+        "expected": false,
+        "predicted": false
+      },
+      {
+        "case_id": "mixed",
+        "language": "hi-en",
+        "expected": true,
+        "predicted": false
+      },
+      {
+        "case_id": "quoted",
+        "language": "en",
+        "expected": false,
+        "predicted": true
+      }
+    ]
+  },
+  "generated_response_delay": {
+    "seed": 20261206,
+    "cases": 300,
+    "correct": 300,
+    "description": "Randomized thresholds and values including exact boundaries; numeric invariant verification only."
+  }
+}

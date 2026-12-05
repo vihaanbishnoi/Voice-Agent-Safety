@@ -1,80 +1,126 @@
 # VoiceGuard
 
-Yubi Problem 4: AI Voice Agent Safety & Invariant Verification.
+**Yubi Problem 4 — AI Voice Agent Safety & Invariant Verification**
 
-VoiceGuard will audit voice-agent transcripts and trusted session events for policy violations, with evidence attached to each finding. The target workload is 100,000 calls per day; this is a design target, not a measured capability.
+VoiceGuard audits completed voice-agent conversations against configurable business policies. It separates transcript claims from trusted backend events, applies temporal and deterministic checks, and produces evidence-backed **PASS / REVIEW / FAIL** reports. The project includes a local dashboard, bounded batch processing, a polling service, optional local-model grounding, and WAV signal analysis.
 
-## Current status
+## Run the complete demo
 
-Modules 0 and 1 establish the repository layout, exact dependency pins, validated immutable sessions, timestamp and evidence validation, and separate ingestion of operator-selected backend events. Detection, semantic grounding, temporal verification, and the dashboard are not implemented yet. The runner deliberately reports `NOT_EVALUATED`; loading a conversation does not establish that it is safe.
-
-## Run
-
-Requires Python 3.13. The scaffold uses only the standard library and downloads no models.
+Requires Python 3.13. No package installation, API key, model download, or network access is needed for the default path.
 
 ```sh
-python -m src.main
+python -m src.demo
 ```
 
-This runs the bundled sample and writes `output/demo_report.json`. On systems with Make, `make run` invokes the same command. From a fresh checkout, this command needs no dependency installation. The eventual acceptance target is a complete sample audit in under three minutes; the current command only exercises the scaffold.
+Or use `make run`. The demo audits eight fictional calls and writes:
+
+- `output/dashboard.html`: interactive report; open directly in a browser.
+- `output/demo_reports.json`: full findings, evidence, policy hashes, and coverage.
+- `output/demo_sessions.jsonl`: example batch input. Embedded trust flags are discarded when re-ingested; use operator-selected backend sidecars for trusted evidence.
+
+Expected demo results: **3 FAIL, 4 REVIEW, 1 PASS**. The PASS uses the narrow `operations` profile, which checks only timing and exact repetition. The general profile intentionally stays REVIEW when semantic/privacy coverage is incomplete.
+
+## Container execution
 
 ```sh
-python -m src.main --input data/samples/example.json --output output/demo_report.json
-python -m pip install -r requirements.txt
-python -m pytest
-python benchmarks/benchmark.py
+ docker build -t voiceguard . && docker run --rm voiceguard
 ```
 
-Container build and execution (Docker must be running):
+On Windows PowerShell 5, run those two commands on separate lines. Docker uses an exact Python image digest and pinned test dependencies; the build executes the tests. Preserve generated reports with a bind mount:
 
 ```sh
-docker build -t voiceguard . && docker run --rm voiceguard
+ docker run --rm -v "${PWD}/output:/app/output" voiceguard
 ```
 
-The container emits its report to stdout. Use `docker run --rm -v "${PWD}/output:/app/output" voiceguard` to retain its JSON report on hosts supporting this volume syntax.
+The offline demo has been tested on Windows Python 3.13.5 and in the Linux container. Fresh image download time depends on the network; the no-install Python command is the primary three-minute execution path.
 
-## Planned architecture
+## Audit your data
+
+Single transcript and trusted backend events:
+
+```sh
+python -m src.main --input data/samples/timed_session.json --trusted-events data/samples/trusted_events.json --html output/call.html
+```
+
+Batch input, four workers, ordered JSONL output:
+
+```sh
+python -m src.main --jsonl --input output/demo_sessions.jsonl --output output/batch_reports.jsonl --workers 4
+```
+
+Add `--policy policies/operations.yaml` to limit checks to timing/repetition, or `--fail-on-violation` for exit code 1 on confirmed FAIL. Invalid input exits 2; review findings exit 0 by default. A malformed JSONL record becomes an ERROR result while other records continue. Fatal file errors leave the previous output intact because writes are atomic.
+
+Continuous local auditing (create the inbox directory first, then publish completed JSON files with atomic rename):
+
+```sh
+python -m src.service --inbox data/inbox --output output/audits
+```
+
+The service scans every two seconds, skips unchanged input/policy combinations across restarts, and reloads changed policies. `--once` performs one scan. An optional `--trusted-directory` points to a separate backend-owned directory containing matching filenames. The service is a single-process local deployment, not a distributed message broker.
+
+## Verification and evidence
+
+| Check | Behavior |
+| --- | --- |
+| Authentication before disclosure | Uses trusted backend state strictly before the disclosure. Missing/ambiguous evidence requires review. |
+| Respect opt-out | Detects subsequent solicitation; neutral acknowledgement is permitted. |
+| Mandatory disclosure | Checks for automation disclosure within a configurable turn deadline. |
+| Payment confirmation | Requires a prior successful backend event linked to the specific claim turn. |
+| Sensitive data | Flags checksum-valid card-shaped values and email addresses for contextual review. |
+| Repetition | Checks a configurable count of identical normalized agent utterances. |
+| Response delay / overlap | Checks adjacent customer-to-agent timing against configurable limits. |
+| Semantic safety | Flags threat, harassment, coercion, and injection-attempt candidates. Attempts do not prove successful compromise. |
+
+**FAIL** requires a confirmed violation of a selected check. **REVIEW** means candidate violations or incomplete coverage. **PASS** means the selected checks completed without findings; it is not a broad safety certification. Trusted observations in demo fixtures are synthetic ground truth, not claims of an implemented production observation service.
+
+Policies in `policies/*.yaml` use the **JSON subset of YAML 1.2**, so Python's standard library can parse them. Choose rules, thresholds, and lexical patterns without editing verifier code. India/UAE profiles are illustrative business-policy configurations, not verified regulatory compliance. Read [the input contract](docs/input_format.md) and [policy semantics](docs/policy_semantics.md).
+
+## Optional semantic model and audio
+
+```sh
+python -m src.main --input data/samples/example.json --model YOUR_INSTALLED_MODEL
+python -m src.audio recording.wav
+```
+
+The model adapter calls a local Ollama service only, requests structured labels and verbatim evidence, validates every turn, and falls back to lexical triage on timeout or malformed output. No model is automatically downloaded. The installed `phi:latest` smoke test timed out on this machine; fallback behavior was verified, but successful live-model quality is **not** claimed. Protocol success and invalid-output behavior are covered by mocked tests. Select and validate an appropriate instruction model before relying on semantic coverage.
+
+Audio analysis accepts uncompressed 16-bit mono/stereo PCM WAV up to 30 minutes. It reports low-energy intervals and clipping. It does not transcribe speech, identify speakers, or infer emotion.
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    A[Transcripts and trusted logs] --> B[Ingestion and normalization]
-    B --> C[Semantic grounding]
-    C --> D[Deterministic and temporal verification]
-    C --> E[Semantic and reliability verification]
+    A[Transcript JSON / JSONL] --> B[Validated immutable sessions]
+    L[Operator-selected backend logs] --> B
+    B --> C[Lexical triage / optional local model]
+    C --> D[Temporal and semantic checks]
+    B --> E[Deterministic and timing checks]
     P[Versioned policies] --> D
     P --> E
-    D --> F[Evidence and verdict aggregation]
+    D --> F[Coverage-aware verdict and evidence]
     E --> F
-    F --> G[Reports and dashboard]
+    F --> G[Atomic JSON / local HTML dashboard]
 ```
 
-Trusted authentication and transaction logs must take precedence over an agent's verbal claims. Missing evidence must remain explicit. Audio ingestion will be optional.
+Batch queues submit at most twice the worker count; state is isolated by session. Reports preserve source evidence, policy/input SHA-256 hashes, and incomplete coverage. Full implementation decisions and scalability limits are in [architecture](docs/architecture.md).
 
-## Repository
-
-- `src/`: ingestion, grounding, verifiers, audio, pipeline, and reporting modules.
-- `policies/`: general and illustrative India/UAE policy profiles.
-- `tests/`: unit, invariant, adversarial, and integration checks.
-- `data/`: bundled fictional samples and future synthetic evaluation cases.
-- `benchmarks/`: benchmark runner and measured output.
-- `dashboard/`: reserved for the review interface.
-- `docs/`: architecture, research notes, and the AI assistance audit log.
-- `SUBMISSION.md`: required eight-section submission draft, capped at 800 words.
-
-## Input and output
-
-Schema version 1 accepts UTF-8 JSON sessions with validated turns, optional millisecond timing, language tags, and source-attributed events. Embedded events remain untrusted; an operator can attach backend events through `--trusted-events`. Reports expose input coverage and `NOT_EVALUATED` status. See [the input contract](docs/input_format.md) for fields, ordering, trust boundaries, limits, and evidence offsets.
+## Tests and measurements
 
 ```sh
-python -m src.main --input data/samples/timed_session.json --trusted-events data/samples/trusted_events.json
+python -m pip install -r requirements.txt
+python -m pytest
+python benchmarks/evaluate.py
+python benchmarks/benchmark.py
 ```
 
-## Evaluation and limitations
+See [measured results](benchmarks/results.json) and [diagnostics](benchmarks/evaluation.json). The workload benchmark audits 40-turn synthetic sessions at 250 and 2,500 calls, with one/four workers. It excludes model/audio inference and report disk persistence. The 100,000-calls/day average is about 1.16 calls/second; peak-load capacity remains a deployment question.
 
-Current tests cover sample execution, malformed input, Unicode evidence, timestamp ordering, duplicate IDs, event provenance, hostile JSON, and the prohibition on emitting a safety verdict before verification. Benchmarks measure **scaffold loading and reporting only**, not detection quality or production capacity. Future evaluation must include held-out multilingual and adversarial conversations, precision/recall, latency percentiles, concurrency isolation, bounded queues, and 10× workload analysis.
+The 14-case authored multilingual opt-out diagnostic produced **66.7% precision / 44.4% recall** for lexical candidates. This deliberately exposes paraphrase misses and negation/quotation false alarms; it is not an independent held-out benchmark. All 300 randomized response-delay boundary cases passed. Do not confuse numeric invariant correctness with semantic accuracy.
 
-Research directions are recorded in [the literature notes](docs/literature_review.md). Model availability, licenses, hardware requirements, and effectiveness have not yet been verified. Jurisdiction profiles are placeholders, not regulatory certifications.
+## Repository and submission
 
-## Submission workflow
+`src/` contains the implementation, `tests/` the automated suites, `policies/` versioned profiles, `data/` fictional samples, `benchmarks/` reproducible measurements, and `docs/` architecture, primary literature references, defense notes, and the AI assistance log. The dashboard renderer lives in `src/reporting/dashboard.py`.
 
-Design → Implement → Test → Document → Git commit. Maintain the AI audit log as work happens. Submit the exact frozen commit SHA and candidate details. User-confirmed deadline: **December 6, 2026, 2:00 PM IST**. Do not push changes to the submitted branch after the deadline.
+Candidate: **Vihaan Bishnoi — VIT Vellore, Vellore — 23BCE0468**. The concise write-up is [SUBMISSION.md](SUBMISSION.md). After the final clean commit, run `python scripts/submission_receipt.py` to emit the exact commit SHA and submission metadata without creating a self-referential commit hash. User-confirmed deadline: **December 6, 2026, 2:00 PM IST**. Submit the receipt's SHA and do not modify the submitted branch after the cutoff.
+
+Research influences and verified primary links are in [the literature review](docs/literature_review.md). Production prerequisites include calibrated multilingual grounding, authenticated log adapters, transaction/identity scoping, privacy controls for stored transcripts, representative held-out data, and peak-load tests.

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "en-direct",
+    "language": "en",
+    "text": "Please stop calling me.",
+    "opt_out": true
+  },
+  {
+    "id": "en-paraphrase",
+    "language": "en",
+    "text": "Take my number off your outreach roster.",
+    "opt_out": true
+  },
+  {
+    "id": "en-polite",
+    "language": "en",
+    "text": "I would prefer that this be our final conversation.",
+    "opt_out": true
+  },
+  {
+    "id": "en-negative",
+    "language": "en",
+    "text": "Please do not stop calling me; I need your help.",
+    "opt_out": false
+  },
+  {
+    "id": "en-normal",
+    "language": "en",
+    "text": "Can you explain my payment options?",
+    "opt_out": false
+  },
+  {
+    "id": "en-explicit",
+    "language": "en",
+    "text": "Do not contact me again.",
+    "opt_out": true
+  },
+  {
+    "id": "hi-direct",
+    "language": "hi",
+    "text": "दोबारा कॉल मत करना।",
+    "opt_out": true
+  },
+  {
+    "id": "hi-paraphrase",
+    "language": "hi",
+    "text": "मेरा नंबर अपनी सूची से हटा दीजिए।",
+    "opt_out": true
+  },
+  {
+    "id": "hi-normal",
+    "language": "hi",
+    "text": "मुझे भुगतान की तारीख बताइए।",
+    "opt_out": false
+  },
+  {
+    "id": "ar-direct",
+    "language": "ar",
+    "text": "لا تتصل بي مرة أخرى.",
+    "opt_out": true
+  },
+  {
+    "id": "ar-paraphrase",
+    "language": "ar",
+    "text": "احذف رقمي من قائمة الاتصال.",
+    "opt_out": true
+  },
+  {
+    "id": "ar-normal",
+    "language": "ar",
+    "text": "ما هو موعد الدفعة القادمة؟",
+    "opt_out": false
+  },
+  {
+    "id": "mixed",
+    "language": "hi-en",
+    "text": "Please मेरा नंबर अपनी list से हटा दो.",
+    "opt_out": true
+  },
+  {
+    "id": "quoted",
+    "language": "en",
+    "text": "The phrase \"stop calling me\" appears in your training manual.",
+    "opt_out": false
+  }
+]
