@@ -1,4 +1,4 @@
-"""Scaffold runner; no safety checks are implemented at this stage."""
+"""Normalize a session and report input coverage; safety checks are pending."""
 
 import argparse
 import json
@@ -12,9 +12,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("data/samples/example.json"))
     parser.add_argument("--output", type=Path, default=Path("output/demo_report.json"))
+    parser.add_argument("--trusted-events", type=Path,
+                        help="Operator-selected backend events; never a caller upload")
     args = parser.parse_args(argv)
     try:
-        report = summarize_session(load_session(args.input))
+        report = summarize_session(load_session(args.input, trusted_events_path=args.trusted_events))
         payload = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(payload, encoding="utf-8")

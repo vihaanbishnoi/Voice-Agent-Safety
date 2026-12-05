@@ -1,0 +1,6 @@
+{
+  "session_id": "fictional-timed-001",
+  "events": [
+    {"event_id": "auth-1", "kind": "authentication", "source": "fictional-auth-service", "at_ms": 4500, "outcome": "success", "turn_id": "t2"}
+  ]
+}

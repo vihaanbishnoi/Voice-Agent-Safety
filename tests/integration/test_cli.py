@@ -27,3 +27,16 @@ def test_malformed_json_fails_without_report(tmp_path):
                             capture_output=True, text=True, timeout=10)
     assert result.returncode == 2
     assert not output.exists()
+
+
+def test_cli_loads_operator_selected_events(tmp_path):
+    output = tmp_path / "report.json"
+    result = subprocess.run([sys.executable, "-m", "src.main",
+        "--input", "data/samples/timed_session.json",
+        "--trusted-events", "data/samples/trusted_events.json", "--output", str(output)],
+        cwd=ROOT, capture_output=True, text=True, timeout=10)
+    assert result.returncode == 0, result.stderr
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["trusted_event_count"] == 1
+    assert report["timing_complete"] is True
+    assert report["status"] == "NOT_EVALUATED"

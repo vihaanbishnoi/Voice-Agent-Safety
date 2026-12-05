@@ -8,7 +8,7 @@ GitHub Repository: https://github.com/vihaanbishnoi/Voice-Agent-Safety
 
 Target Commit Hash: **TO BE FROZEN AT SUBMISSION**
 
-**Draft: Module 0 only. This is not a completed submission.**
+**Draft: Modules 0 and 1 only. This is not a completed submission.**
 
 ## 1. Problem Definition
 
@@ -24,11 +24,11 @@ The current CLI loads a bundled fictional session and emits a JSON scaffold repo
 
 ## 4. System Architecture & Technical Approach
 
-Python modules separate ingestion, grounding, deterministic/temporal/semantic/reliability verification, pipeline orchestration, and reporting. YAML policy profiles are reserved. Module 0 provides the repository foundation and provisional loader; verification is not implemented. The default runner requires no downloaded model.
+Python modules separate ingestion, grounding, deterministic/temporal/semantic/reliability verification, pipeline orchestration, and reporting. YAML policy profiles are reserved. The foundation includes immutable validated sessions, timestamps, evidence spans, and operator-selected backend event sidecars; verification is not implemented. The default runner requires no downloaded model.
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
-Current checks reject malformed inputs and prevent an unevaluated session from receiving a safety verdict. Planned invariants include authentication before disclosure, isolated per-session state, immutable evidence, and explicit uncertainty for missing trusted events. Concurrency and substantive policy tests remain pending.
+Current checks reject malformed input, duplicate IDs, and invalid evidence spans; embedded event flags cannot assert trust. Unevaluated sessions receive no safety verdict. Planned invariants include authentication before disclosure, isolated per-session state, immutable evidence, and explicit uncertainty for missing trusted events. Concurrency and substantive policy tests remain pending.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 

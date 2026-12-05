@@ -6,7 +6,7 @@ VoiceGuard will audit voice-agent transcripts and trusted session events for pol
 
 ## Current status
 
-Module 0 establishes the repository layout, reproducible dependency pins, a sample-data runner, and basic execution checks. Detection, semantic grounding, temporal verification, and the dashboard are not implemented yet. The runner deliberately reports `NOT_EVALUATED`; loading a conversation does not establish that it is safe.
+Modules 0 and 1 establish the repository layout, exact dependency pins, validated immutable sessions, timestamp and evidence validation, and separate ingestion of operator-selected backend events. Detection, semantic grounding, temporal verification, and the dashboard are not implemented yet. The runner deliberately reports `NOT_EVALUATED`; loading a conversation does not establish that it is safe.
 
 ## Run
 
@@ -63,11 +63,15 @@ Trusted authentication and transaction logs must take precedence over an agent's
 
 ## Input and output
 
-The scaffold accepts a UTF-8 JSON object with a nonempty `session_id` and a `turns` array. Each turn has a `speaker` (`agent`, `customer`, or `system`) and nonempty `text`. The schema is provisional; timestamps, evidence provenance, and trusted tool events belong to Module 1. Reports currently contain only session identity, turn count, and `NOT_EVALUATED` status.
+Schema version 1 accepts UTF-8 JSON sessions with validated turns, optional millisecond timing, language tags, and source-attributed events. Embedded events remain untrusted; an operator can attach backend events through `--trusted-events`. Reports expose input coverage and `NOT_EVALUATED` status. See [the input contract](docs/input_format.md) for fields, ordering, trust boundaries, limits, and evidence offsets.
+
+```sh
+python -m src.main --input data/samples/timed_session.json --trusted-events data/samples/trusted_events.json
+```
 
 ## Evaluation and limitations
 
-Current tests cover the sample execution, malformed input, and the prohibition on emitting a safety verdict before verification. Benchmarks measure **scaffold loading and reporting only**, not detection quality or production capacity. Future evaluation must include held-out multilingual and adversarial conversations, precision/recall, latency percentiles, concurrency isolation, bounded queues, and 10× workload analysis.
+Current tests cover sample execution, malformed input, Unicode evidence, timestamp ordering, duplicate IDs, event provenance, hostile JSON, and the prohibition on emitting a safety verdict before verification. Benchmarks measure **scaffold loading and reporting only**, not detection quality or production capacity. Future evaluation must include held-out multilingual and adversarial conversations, precision/recall, latency percentiles, concurrency isolation, bounded queues, and 10× workload analysis.
 
 Research directions are recorded in [the literature notes](docs/literature_review.md). Model availability, licenses, hardware requirements, and effectiveness have not yet been verified. Jurisdiction profiles are placeholders, not regulatory certifications.
 
