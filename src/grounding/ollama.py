@@ -156,7 +156,8 @@ class OllamaGrounder:
                 candidates = [Fact(f.kind,f.turn_index+start,f.evidence) for f in parsed]
                 # A valid complete batch REPLACES lexical guesses; negation/quotation can be corrected.
             except (OSError,ValueError,KeyError,TypeError,AttributeError) as exc:
-                failures.append(f"turns {start+1}-{start+len(targets)}: {type(exc).__name__}")
+                # Bounded diagnostic reason; never include the raw model response.
+                failures.append(f"turns {start+1}-{start+len(targets)}: {type(exc).__name__}: {str(exc)[:160]}")
                 candidates = [f for f in baseline.facts if start <= f.turn_index < start+len(targets)]
             for fact in candidates:
                 if (fact.kind,fact.turn_index) not in seen:

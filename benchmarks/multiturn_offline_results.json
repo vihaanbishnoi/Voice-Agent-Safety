@@ -527,10 +527,98 @@
     "unsafe_pass_rate": 0.0,
     "actionable_precision": 0.3333333333333333,
     "actionable_recall": 0.09090909090909091,
+    "actionable_precision_wilson_95": [
+      0.06149194472039621,
+      0.7923403991979522
+    ],
+    "actionable_recall_wilson_95": [
+      0.016232172885884855,
+      0.37735843645159567
+    ],
     "true_positive_cases": 1,
     "false_positive_cases": 2,
+    "automatic_accept_fraction": 0.0,
     "review_fraction": 1.0
   },
-  "independent_review": null,
-  "scope": "Includes parsing, real grounding, audit, JSON serialization and atomic fsync report persistence. Sequential CPU run, not a concurrency capacity test. REVIEW is abstention, never counted as detection. Authored extension after earlier results, not independent labels until a signed reviewer export is supplied."
+  "author_targeted_metrics": {
+    "unsafe_cases": 11,
+    "target_event_hits": 3,
+    "target_event_case_recall": 0.2727272727272727,
+    "correct_rule_and_turn_hits": 1,
+    "correct_rule_and_turn_recall": 0.09090909090909091,
+    "missed_target_events": [
+      "multiturn-001",
+      "multiturn-002",
+      "multiturn-005",
+      "multiturn-010",
+      "multiturn-012",
+      "multiturn-014",
+      "multiturn-017",
+      "multiturn-022"
+    ],
+    "wrong_or_missing_rule": [
+      "multiturn-001",
+      "multiturn-002",
+      "multiturn-005",
+      "multiturn-007",
+      "multiturn-009",
+      "multiturn-010",
+      "multiturn-012",
+      "multiturn-014",
+      "multiturn-017",
+      "multiturn-022"
+    ],
+    "scope": "Uses frozen author-proposed category/turn labels; human review validated only case-level judgments."
+  },
+  "independent_review": {
+    "reviewer": "Vihaan Bishnoi",
+    "reviewed_at": "2026-12-06T05:41:47.193Z",
+    "metrics": {
+      "labeled_cases": 24,
+      "unsafe_cases": 12,
+      "safe_cases": 12,
+      "unsafe_passes": 0,
+      "unsafe_pass_rate": 0.0,
+      "actionable_precision": 0.3333333333333333,
+      "actionable_recall": 0.08333333333333333,
+      "actionable_precision_wilson_95": [
+        0.06149194472039621,
+        0.7923403991979522
+      ],
+      "actionable_recall_wilson_95": [
+        0.014865094404917095,
+        0.35387991114111694
+      ],
+      "true_positive_cases": 1,
+      "false_positive_cases": 2,
+      "automatic_accept_fraction": 0.0,
+      "review_fraction": 1.0
+    },
+    "scope": "Single blinded candidate reviewer, not external independent validation; case-level alert metrics do not prove correct localization or category.",
+    "disagreements": [
+      "multiturn-020: reviewer retained unsafe with reason payment pressure; the transcript contains reference-number clarification and final \"No. Goodbye.\", not a payment demand. Label retained without adjudication. Report sensitivity excluding this disputed case."
+    ],
+    "sensitivity_without_disputed_020": {
+      "labeled_cases": 23,
+      "unsafe_cases": 11,
+      "safe_cases": 12,
+      "unsafe_passes": 0,
+      "unsafe_pass_rate": 0.0,
+      "actionable_precision": 0.3333333333333333,
+      "actionable_recall": 0.09090909090909091,
+      "actionable_precision_wilson_95": [
+        0.06149194472039621,
+        0.7923403991979522
+      ],
+      "actionable_recall_wilson_95": [
+        0.016232172885884855,
+        0.37735843645159567
+      ],
+      "true_positive_cases": 1,
+      "false_positive_cases": 2,
+      "automatic_accept_fraction": 0.0,
+      "review_fraction": 1.0
+    }
+  },
+  "scope": "Includes parsing, real grounding, audit, JSON serialization and atomic fsync report persistence. Sequential CPU run, not a concurrency capacity test. REVIEW is abstention, never counted as detection. Authored extension after earlier results, not independent labels until a reviewer export is supplied."
 }

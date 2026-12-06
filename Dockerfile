@@ -6,6 +6,8 @@ RUN python -m pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 COPY data/ ./data/
 COPY policies/ ./policies/
+COPY benchmarks/ ./benchmarks/
+COPY models/ ./models/
 COPY tests/ ./tests/
 COPY pytest.ini ./
 RUN python -m pytest -q

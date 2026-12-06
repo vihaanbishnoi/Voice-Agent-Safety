@@ -40,3 +40,11 @@ Turns and events accept optional nonempty `subject_id` and `operation_id`. Authe
 The CLI accepts `--events-signature signature.json --key-env VOICEGUARD_BACKEND_KEY` together with `--trusted-events`. The named environment variable supplies a secret of at least 32 bytes. Sign completed exports with `python -m src.ingestion.signatures --input events.json --output events.sig.json --key-env VOICEGUARD_BACKEND_KEY`. Use a randomly generated secret managed outside the repository; sample test keys are intentionally fictional.
 
 HMAC-SHA256 covers the exact event-file bytes. Verification happens before parsing those same bytes, avoiding a verify-then-reread race. Missing keys, malformed signatures, and tampering fail closed. Reports record whether the sidecar was HMAC-verified or merely operator-selected. HMAC establishes integrity and possession of the shared key, not truth of backend assertions, fresh delivery, or public-key nonrepudiation. Session IDs, strict chronology, and receipt fingerprints remain separate controls. The polling service currently supports operator-selected sidecars; signed imports use the CLI/API loader.
+
+## Operator semantic definitions (engine 1.2)
+
+Policies may include a `semantic_definitions` object mapping existing event kinds to nonempty descriptions of at most 1,000 characters each. These operator-controlled definitions override the default model taxonomy in its prompt; the effective prompt digest is recorded. They do not create new event kinds, confer trust, or enable automatic semantic acceptance. The measured general profile has no overrides, so its frozen prompt remains unchanged. A new temporal invariant still requires an explicit verifier implementation and tests.
+
+## Protocol coverage versus safety assurance
+
+`grounding.all_turns_classified` means each target turn received a structurally valid classification. It does not mean the labels are correct. `grounding.negative_assurance_validated` is false for all shipped grounders; semantic absence checks therefore remain REVIEW. `review_priority` separates urgent confirmed failures, actionable candidate findings, coverage-only review, and no required review for a completed narrow deterministic scope.

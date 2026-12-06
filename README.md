@@ -84,7 +84,7 @@ python -m src.demo --model qwen3:4b
 python -m src.audio recording.wav
 ```
 
-The optional Qwen setup downloads approximately 2.5 GB once; model weights are not included in the repository or default demo. The adapter calls a local Ollama service only, validates structured labels and verbatim evidence, and uses bounded four-turn batches with six previous context turns. Failed batches fall back independently; a complete valid model batch can correct lexical negation/quotation false positives. Trusted observations cannot be erased by a model. Thinking is disabled, token/context sizes are bounded, and each session has a deadline.
+The optional Qwen setup downloads approximately 2.5 GB once; model weights are not included in the repository or default demo. The adapter calls a local Ollama service only, validates structured labels and verbatim evidence, and uses bounded four-turn batches with six previous context turns. Failed batches fall back independently; a complete valid model batch can correct lexical negation/quotation false positives. Trusted observations cannot be erased by a model. Thinking is disabled, token/context sizes are bounded, and each session has an admission-time budget and socket timeouts; these are not hard real-time cancellation guarantees.
 
 Use `--expected-model-digest` with the digest in `models/grounding.lock.json` to reject an altered model. The pinned prompt, frozen 40-case corpus, per-example predictions, and real-model metrics are recorded by `python benchmarks/evaluate_semantic.py --model qwen3:4b --resume`. This authored English/Hindi/Arabic set was frozen before inference; it is not an independently sourced production benchmark. Semantic results and documented error cases appear in `benchmarks/semantic_results.json`.
 
