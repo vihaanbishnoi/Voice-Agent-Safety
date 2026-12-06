@@ -27,3 +27,16 @@ Across channels, event IDs must remain unique. Timed events are stably merged by
 Dataclasses are frozen; sessions contain tuples. Validation also applies to direct construction. We use standard-library dataclasses to keep the no-install execution path; Pydantic can be revisited if API integration warrants another dependency.
 
 Files accept UTF-8 with an optional BOM, reject duplicate JSON keys and nonstandard NaN/Infinity constants, and bound each input read to 10 MiB. Extremely deep JSON is rejected. This is a per-file bound, not a production streaming/concurrency implementation. Audits expose timing/event coverage and return PASS, REVIEW, or FAIL under the selected policy. The legacy `summarize_session` helper remains a non-auditing ingestion summary and returns `NOT_EVALUATED`. See `policy_semantics.md` for supported event kinds and verdict rules.
+
+
+## Account and transaction scope (engine 1.1)
+
+Turns and events accept optional nonempty `subject_id` and `operation_id`. Authentication is matched only within the same subject. A scoped disclosure cannot use an unscoped or different-account authentication. For payment claims, an operation ID takes precedence; without one, the exact claim-turn reference remains the compatibility fallback. If both an event and its referenced turn declare a subject/operation, contradictions are rejected. Existing unscoped inputs retain single-subject semantics; adapters should supply explicit IDs for multi-account calls.
+
+`auth_ttl_ms` defaults to 300,000 ms and is configurable in policy thresholds. An authentication exactly at the TTL boundary is usable; older success requires review. Strict before/after ordering still rejects tied or unknown timestamps as proof.
+
+## Signed backend exports
+
+The CLI accepts `--events-signature signature.json --key-env VOICEGUARD_BACKEND_KEY` together with `--trusted-events`. The named environment variable supplies a secret of at least 32 bytes. Sign completed exports with `python -m src.ingestion.signatures --input events.json --output events.sig.json --key-env VOICEGUARD_BACKEND_KEY`. Use a randomly generated secret managed outside the repository; sample test keys are intentionally fictional.
+
+HMAC-SHA256 covers the exact event-file bytes. Verification happens before parsing those same bytes, avoiding a verify-then-reread race. Missing keys, malformed signatures, and tampering fail closed. Reports record whether the sidecar was HMAC-verified or merely operator-selected. HMAC establishes integrity and possession of the shared key, not truth of backend assertions, fresh delivery, or public-key nonrepudiation. Session IDs, strict chronology, and receipt fingerprints remain separate controls. The polling service currently supports operator-selected sidecars; signed imports use the CLI/API loader.

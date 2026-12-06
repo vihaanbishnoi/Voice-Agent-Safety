@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:4b",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen3",
+    "families": [
+      "qwen3"
+    ],
+    "parameter_size": "4.0B",
+    "quantization_level": "Q4_K_M"
+  },
+  "prompt_digest": "096928e20bc86dd1c8e4605e13cc3bb8c3f827f16ec2cbdc8e615459a6cc8509",
+  "license": "Apache-2.0",
+  "source": "https://ollama.com/library/qwen3:4b"
+}

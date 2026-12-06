@@ -11,6 +11,13 @@ These references inform design choices. We do not reproduce their published accu
 
 The earlier discussion also mentioned Hamming, Evalgent, and Future AGI as commercial evaluation references. This implementation does not depend on those products and makes no comparative performance claim.
 
-The optional local adapter follows Ollama's official [chat API](https://docs.ollama.com/api/chat) and [structured-output documentation](https://docs.ollama.com/capabilities/structured-outputs): it sends a JSON schema, disables streaming, and validates returned evidence. A JSON schema only constrains structure; it does not establish semantic correctness. The installed Phi smoke test timed out, so this submission reports fallback behavior rather than successful live semantic performance.
+The optional local adapter follows Ollama's official [chat API](https://docs.ollama.com/api/chat) and [structured-output documentation](https://docs.ollama.com/capabilities/structured-outputs): it sends a JSON schema, disables streaming, and validates returned evidence. A JSON schema only constrains structure; it does not establish semantic correctness. The initial Phi experiment timed out. The strengthening pass measured real Qwen3 4B inference; see the frozen evaluation and error analysis in [semantic evaluation](semantic_evaluation.md).
 
 Primary abstracts and official protocol pages were checked during implementation. Full paper reproductions, independent model comparisons, artifact license review for future weight downloads, and regulatory source analysis remain future work.
+
+
+## Implemented local model
+
+The strengthening pass uses [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B), distributed by [Ollama as a Q4_K_M model](https://ollama.com/library/qwen3:4b) under Apache-2.0. The model artifact is approximately 2.5 GB and is not bundled in the source repository. Decode parameters, installed digest, prompt hash, and evaluation predictions are recorded with the results. [Ollama's thinking controls](https://docs.ollama.com/capabilities/thinking) support disabling reasoning output for this classification path; that setting is explicit rather than relying on a changing model default.
+
+Model-vendor capability claims are not treated as project accuracy. The project's own frozen 40-case authored evaluation measures English/Hindi/Arabic classification, including paraphrases, negation, quotations, and injection attempts. Its limitations are reported alongside the scores.

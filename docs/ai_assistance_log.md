@@ -41,3 +41,24 @@ Validation results are recorded in the implementation commits and benchmark outp
 - Validation: 91 tests passed locally and inside the Linux container. The eight-session demo produced 3 FAIL, 4 REVIEW, 1 scoped PASS. Final container demo execution took approximately 0.013 seconds after startup; this excludes image download/build. JSONL ingestion appropriately downgraded embedded trust flags. The 300 generated numeric-boundary diagnostics passed; 14 authored opt-out cases measured 66.7% precision and 44.4% recall, retained as evidence of baseline limitations.
 - Benchmark results record actual 250/2,500-session workloads and one/four workers, source/policy digests, runtime environment, and separate Python allocation measurements. They do not measure real-call distributions, model/audio inference, or production peak capacity.
 - Candidate details were provided explicitly by the user: Vihaan Bishnoi, VIT Vellore, Vellore, 23BCE0468. Packaging emits a receipt with the final clean commit SHA and a source archive. No coordinator message or remote publication is performed by the packaging command.
+
+
+## Strengthening pass: engine 1.1
+
+- User requested the strongest defensible final submission. A Qwen3 4B local model download was authorized through the tool approval flow; the earlier no-download statement describes the previous prototype run, not this strengthening pass.
+- Replaced unconditional lexical/model union: a valid complete model batch can now correct lexical false positives from negations and quotations. Trusted observed facts remain immutable. Added bounded batches, previous-turn context, session deadlines, thinking-disabled decoding, response validation, and optional installed-model digest checks.
+- Authored and checksum-froze 40 evaluation-only English/Hindi/Arabic cases before Qwen inference. Existing 14-case diagnostics remain development data. The prompt is fixed before evaluation. Canonical JSON hashing avoids Windows/Linux newline differences. This is an authored test set, not independent production ground truth.
+- Added subject/operation IDs, authentication expiry, and indexed backend timelines. Randomized tests compare indexed results against a reference scan; account and transaction isolation have direct regression tests.
+- Added optional HMAC-SHA256 verification over exact backend-export bytes before parsing. Altered payloads, wrong keys, and incomplete signed mode are rejected. Secrets are supplied via a named environment variable and are never written into reports.
+- Fixed an actual overlap bug: using customer end minus agent start overstated a short interjection. The check now uses the intersection of both speech intervals; missing agent end cannot prove an overlap duration.
+- Scoped coverage explicitly: sensitive-data PASS covers card/email shapes only; successful model classification can complete selected semantic checks without claiming universal safety. Lexical-only general audits still require REVIEW.
+- Added commit-pinned Windows/Linux/Docker CI definitions. They are not claimed as remotely executed before pushing.
+- Offline validation: 110 local tests passed. A seeded streaming run processed 100,000 synthetic calls (2,798,865 turns), zero ERROR results, about 350 calls/second, and 35,188,736 bytes peak resident memory. The run excludes model inference and report persistence.
+- Live model results and final deployment checks will be recorded below after execution; no success is inferred from implementation alone.
+
+## Completed live evaluation and final validation
+
+- Qwen3 4B was installed and evaluated after corpus/prompt commit `3b275f1`. All 40 cases, including the invalid-response fallback, remain in results. Micro-F1 improved from 27.0% to 72.1%; precision 64.7%, recall 81.5%, valid responses 39/40. All three coercion examples were missed. No prompt or label edits were made after seeing evaluation results.
+- Full model demo completed in 265.3494 seconds. Seven sessions had valid full classification; one operations-only session timed out. Its scoped PASS uses only timing/repetition, not semantic completeness. The optional model path exceeds three minutes; default offline execution remains the qualifying demo path.
+- The digest-pinned Docker build passed 110 tests; container demo took 0.0229 seconds after startup. CI definitions are present but remote CI is not claimed as executed.
+- Final documentation reports authored-data limitations, false positives, missed coercion, and CPU latency explicitly. Earlier 91-test/Phi-only entries above describe historical prototype checks.

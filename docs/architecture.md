@@ -11,9 +11,9 @@
 
 ## Temporal formulation
 
-For disclosure at time t, require an unambiguous successful trusted authentication state at time u < t. Use the latest prior backend event; conflicting equal-time states, unknown times, and missing evidence produce REVIEW. A later success cannot erase an earlier failure. Authentication is scoped to one customer/account per session; multiple principals require an extended schema.
+For disclosure at time t, require an unambiguous successful trusted authentication state at time u < t. Use the latest prior backend event; conflicting equal-time states, unknown times, and missing evidence produce REVIEW. A later success cannot erase an earlier failure. Authentication is indexed by subject ID and expires according to `auth_ttl_ms`. Unscoped legacy sessions retain single-subject semantics; scoped disclosures cannot borrow another account's state.
 
-Payment confirmation uses the same strict ordering but requires the backend event's `turn_id` to reference the exact claim turn. This prevents reusing another transaction's success. In production, replace this provisional correlation with transaction IDs supplied by authenticated adapters.
+Payment confirmation uses the same strict ordering and subject scope. Explicit `operation_id` correlation prevents another transaction's success from being reused; legacy inputs fall back to exact claim-turn correlation.
 
 For opt-out, a later solicitation is a candidate violation; confirmed classification requires trusted observed request/solicitation facts and nonoverlapping known timing. This prototype implements named temporal monitors, not a general ptLTL parser or theorem prover. Missing events are not treated as known false propositions.
 
@@ -28,14 +28,25 @@ For opt-out, a later solicitation is a candidate violation; confirmed classifica
 
 ## Complexity and scalability
 
-For T turns, E events, P lexical patterns and F grounded candidates, lexical grounding is O(P*T) pattern applications, reliability checks O(T), temporal scans O(F*E), and evidence resolution currently O(T+E) per finding. Regex execution cost depends on text/pattern complexity; policies are trusted operator configuration. File input is capped at 10 MiB. Batch pending tasks are bounded at 2*workers and reports are yielded in source order; one slow model call can delay subsequent output.
+For T turns, E events, P lexical patterns and F grounded candidates, lexical grounding is O(P*T) pattern applications, reliability checks O(T), indexed temporal state queries O(E log E + F log E), and evidence resolution currently O(T+E) per finding. Regex execution cost depends on text/pattern complexity; policies are trusted operator configuration. File input is capped at 10 MiB. Batch pending tasks are bounded at 2*workers and reports are yielded in source order; one slow model call can delay subsequent output.
 
 At 10x measured workload (250 to 2,500 synthetic 40-turn sessions), use `benchmarks/results.json` for actual throughput rather than linear extrapolation. CPU/model inference and evidence serialization dominate depending on deployment. A production design would shard by session ID, use bounded durable queues, pre-index evidence/event streams, separate GPU inference workers from deterministic checks, and persist compact findings independently of transcript blobs. Peak traffic, long transcripts, retries, regulatory retention, and operator review capacity require independent load tests.
 
 ## Remaining limits
 
-The general policy intentionally cannot issue a clean bill of health while sensitive-data/semantic checks are incomplete. LLM full-turn classification is not a guarantee of correctness. Corpus diagnostics are authored examples, not production labels or an independent holdout. There is no speech recognition, diarization, calibrated emotion classifier, live telephony adapter, general task-success evaluator, arbitrary workflow engine, or verified India/UAE regulatory mapping. The local model smoke test timed out; robust fallback was demonstrated, successful live model inference was not.
+The general policy intentionally cannot issue a clean bill of health while sensitive-data/semantic checks are incomplete. LLM full-turn classification is not a guarantee of correctness. Corpus diagnostics are authored examples, not production labels or an independent holdout. There is no speech recognition, diarization, calibrated emotion classifier, live telephony adapter, general task-success evaluator, arbitrary workflow engine, or verified India/UAE regulatory mapping. Live Qwen inference is measured on the frozen 40-case authored set: micro-F1 72.1%, with 39/40 valid responses. All three coercion cases were missed. The optional full demo took 265.35 seconds and one session used timeout fallback; CPU model execution is outside the three-minute default demo path.
 
 ## Reproducibility
 
-Python 3.13.5 container image is pinned by registry digest. Test dependencies and their transitive versions are pinned; the default runtime has no third-party Python packages. `make run` / `python -m src.demo` generate all demo reports. `python -m pytest`, benchmark scripts, and the submission receipt command provide reviewable checks. A future model deployment must record a specific model digest and calibration data; a mutable Ollama tag is not reproducible model evidence.
+Python 3.13.5 container image is pinned by registry digest. Test dependencies and their transitive versions are pinned; the default runtime has no third-party Python packages. `make run` / `python -m src.demo` generate all demo reports. `python -m pytest`, benchmark scripts, and the submission receipt command provide reviewable checks. The semantic evaluator records the installed model digest, prompt hash, decoding parameters, frozen dataset checksum, every prediction, per-language/per-label metrics, and session-bootstrap F1 intervals. `--expected-model-digest` rejects a changed local model before inference.
+
+
+## Semantic revision and evaluation protocol
+
+Successful model batches replace lexical guesses, so negation and quotations can be corrected; trusted observations cannot be erased. Each batch contains at most four target turns plus six previous context turns. Input bytes and output tokens are bounded, thinking is disabled for the selected Qwen model, and the session has a deadline. Failed batches fall back independently and keep the audit incomplete. The general policy can PASS only its explicitly scoped checks; sensitive-data scope is card/email shapes, not every form of personal information.
+
+The new 40-case English/Hindi/Arabic set was authored and checksum-frozen before Qwen inference; the prompt is fixed before the run. It is evaluation-only within this development cycle, but it is not an independently authored production benchmark. Existing 14-case diagnostics remain development data. Metrics include model failures and display exact-match rates, micro/macro F1, per-label/per-language errors, and bootstrap intervals. No label or prompt adjustment should be hidden after results are observed.
+
+## Deployment checks
+
+GitHub Actions definitions pin checkout/setup-python by verified commit hashes and test Windows/Linux Python 3.13.5 plus the Docker build. This records an executable CI configuration, not evidence of a remote run before publication. Optional HMAC verification protects backend-export integrity; the core still distinguishes authenticated transport from correctness of the assertions themselves.

@@ -18,7 +18,7 @@ Or use `make run`. The demo audits eight fictional calls and writes:
 - `output/demo_reports.json`: full findings, evidence, policy hashes, and coverage.
 - `output/demo_sessions.jsonl`: example batch input. Embedded trust flags are discarded when re-ingested; use operator-selected backend sidecars for trusted evidence.
 
-Expected demo results: **3 FAIL, 4 REVIEW, 1 PASS**. The PASS uses the narrow `operations` profile, which checks only timing and exact repetition. The general profile intentionally stays REVIEW when semantic/privacy coverage is incomplete.
+Expected demo results: **3 FAIL, 4 REVIEW, 1 PASS**. The PASS uses the narrow `operations` profile, which checks only timing and exact repetition. The general profile stays REVIEW in lexical-only mode when semantic coverage is incomplete. With valid full model classification it can PASS its selected scope; card/email checks do not cover every kind of PII.
 
 ## Container execution
 
@@ -62,10 +62,10 @@ The service scans every two seconds, skips unchanged input/policy combinations a
 
 | Check | Behavior |
 | --- | --- |
-| Authentication before disclosure | Uses trusted backend state strictly before the disclosure. Missing/ambiguous evidence requires review. |
+| Authentication before disclosure | Uses account-scoped, unexpired trusted backend state strictly before disclosure. Missing/ambiguous evidence requires review. |
 | Respect opt-out | Detects subsequent solicitation; neutral acknowledgement is permitted. |
 | Mandatory disclosure | Checks for automation disclosure within a configurable turn deadline. |
-| Payment confirmation | Requires a prior successful backend event linked to the specific claim turn. |
+| Payment confirmation | Requires prior successful backend evidence for the same account and operation; legacy input uses exact claim-turn correlation. |
 | Sensitive data | Flags checksum-valid card-shaped values and email addresses for contextual review. |
 | Repetition | Checks a configurable count of identical normalized agent utterances. |
 | Response delay / overlap | Checks adjacent customer-to-agent timing against configurable limits. |
@@ -78,11 +78,15 @@ Policies in `policies/*.yaml` use the **JSON subset of YAML 1.2**, so Python's s
 ## Optional semantic model and audio
 
 ```sh
-python -m src.main --input data/samples/example.json --model YOUR_INSTALLED_MODEL
+ollama pull qwen3:4b
+python -m src.main --input data/samples/example.json --model qwen3:4b
+python -m src.demo --model qwen3:4b
 python -m src.audio recording.wav
 ```
 
-The model adapter calls a local Ollama service only, requests structured labels and verbatim evidence, validates every turn, and falls back to lexical triage on timeout or malformed output. No model is automatically downloaded. The installed `phi:latest` smoke test timed out on this machine; fallback behavior was verified, but successful live-model quality is **not** claimed. Protocol success and invalid-output behavior are covered by mocked tests. Select and validate an appropriate instruction model before relying on semantic coverage.
+The optional Qwen setup downloads approximately 2.5 GB once; model weights are not included in the repository or default demo. The adapter calls a local Ollama service only, validates structured labels and verbatim evidence, and uses bounded four-turn batches with six previous context turns. Failed batches fall back independently; a complete valid model batch can correct lexical negation/quotation false positives. Trusted observations cannot be erased by a model. Thinking is disabled, token/context sizes are bounded, and each session has a deadline.
+
+Use `--expected-model-digest` with the digest in `models/grounding.lock.json` to reject an altered model. The pinned prompt, frozen 40-case corpus, per-example predictions, and real-model metrics are recorded by `python benchmarks/evaluate_semantic.py --model qwen3:4b --resume`. This authored English/Hindi/Arabic set was frozen before inference; it is not an independently sourced production benchmark. Semantic results and documented error cases appear in `benchmarks/semantic_results.json`.
 
 Audio analysis accepts uncompressed 16-bit mono/stereo PCM WAV up to 30 minutes. It reports low-energy intervals and clipping. It does not transcribe speech, identify speakers, or infer emotion.
 
@@ -111,11 +115,14 @@ python -m pip install -r requirements.txt
 python -m pytest
 python benchmarks/evaluate.py
 python benchmarks/benchmark.py
+python benchmarks/stress.py --calls 100000 --workers 4
 ```
 
-See [measured results](benchmarks/results.json) and [diagnostics](benchmarks/evaluation.json). The workload benchmark audits 40-turn synthetic sessions at 250 and 2,500 calls, with one/four workers. It excludes model/audio inference and report disk persistence. The 100,000-calls/day average is about 1.16 calls/second; peak-load capacity remains a deployment question.
+See [measured results](benchmarks/results.json) and [diagnostics](benchmarks/evaluation.json). The workload benchmark audits 40-turn synthetic sessions at 250 and 2,500 calls, with one/four workers. It excludes model/audio inference and report disk persistence. A separate seeded run processed **100,000 synthetic calls / 2,798,865 turns** at about **350 calls/second**, with **35.2 MB peak resident memory** and zero input errors. It includes generation, validation, offline checks, and serialization, but excludes model inference and report persistence; see `benchmarks/stress_results.json`. The daily average is about 1.16 calls/second; real peak-load capacity remains a deployment question.
 
 The 14-case authored multilingual opt-out diagnostic produced **66.7% precision / 44.4% recall** for lexical candidates. This deliberately exposes paraphrase misses and negation/quotation false alarms; it is not an independent held-out benchmark. All 300 randomized response-delay boundary cases passed. Do not confuse numeric invariant correctness with semantic accuracy.
+
+The frozen 40-case semantic evaluation improved micro-F1 from **27.0% lexical to 72.1% Qwen3 4B**, with **64.7% precision / 81.5% recall** and 39/40 valid model responses. All three coercion cases were missed. CPU latency was 15.67 seconds median / 21.69 seconds p95 per case. The optional full model demo took **265.35 seconds**, including one timeout fallback; it does not meet the three-minute target on this host. The default offline demo does. See [evaluation and failure analysis](docs/semantic_evaluation.md) and [validation record](docs/validation.md). **110 tests pass locally and in Docker.**
 
 ## Repository and submission
 
@@ -123,4 +130,11 @@ The 14-case authored multilingual opt-out diagnostic produced **66.7% precision 
 
 Candidate: **Vihaan Bishnoi — VIT Vellore, Vellore — 23BCE0468**. The concise write-up is [SUBMISSION.md](SUBMISSION.md). After the final clean commit, run `python scripts/submission_receipt.py` to emit the exact commit SHA and submission metadata without creating a self-referential commit hash. User-confirmed deadline: **December 6, 2026, 2:00 PM IST**. Submit the receipt's SHA and do not modify the submitted branch after the cutoff.
 
-Research influences and verified primary links are in [the literature review](docs/literature_review.md). Production prerequisites include calibrated multilingual grounding, authenticated log adapters, transaction/identity scoping, privacy controls for stored transcripts, representative held-out data, and peak-load tests.
+Research influences and verified primary links are in [the literature review](docs/literature_review.md). Production prerequisites include calibration on independent real-call data, backend key management and adapter correctness, privacy controls for stored transcripts, and peak-arrival tests. Account/transaction scoping and optional signed backend verification are implemented.
+
+
+## Signed logs and reproducible CI
+
+Backend exports can be signed with `python -m src.ingestion.signatures --input events.json --output events.sig.json --key-env VOICEGUARD_BACKEND_KEY`. Audit them with `--trusted-events events.json --events-signature events.sig.json --key-env VOICEGUARD_BACKEND_KEY`. The environment variable supplies a secret of at least 32 bytes; verification covers exact file bytes before parsing. A valid signature establishes integrity, not the truth of every logged assertion. See the input contract for key and scope semantics.
+
+`.github/workflows/ci.yml` pins action commits and defines Windows/Linux tests plus a Docker build. `python scripts/check_submission.py` verifies the required files, eight write-up sections, metadata, and 800-word limit. Remote CI execution remains pending until GitHub publication.

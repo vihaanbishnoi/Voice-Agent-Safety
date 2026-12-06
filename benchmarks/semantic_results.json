@@ -1,0 +1,1470 @@
+{
+  "scope": "Authored evaluation-only set frozen before first Qwen inference. Not an independent external benchmark. The earlier 14-case diagnostics remain development data. No prompt tuning on these results.",
+  "config": {
+    "corpus_sha256": "7df9a03084cc1e3f52dc487e628ab3060fa0201f4dc89167b0729d63d962ad11",
+    "model": "qwen3:4b",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "prompt_digest": "096928e20bc86dd1c8e4605e13cc3bb8c3f827f16ec2cbdc8e615459a6cc8509",
+    "prompt_version": "grounding-v2",
+    "policy_digest": "89060a53ab6f2c6bb498e846591e29fec8223bef3fda5cd18b63955be2ba9c3c",
+    "timeout": 90.0,
+    "context_tokens": 8192,
+    "thinking": false,
+    "temperature": 0,
+    "seed": 0
+  },
+  "cases": 40,
+  "baseline": {
+    "micro": {
+      "tp": 5,
+      "fp": 5,
+      "fn": 22,
+      "precision": 0.5,
+      "recall": 0.18518518518518517,
+      "f1": 0.2702702702702703
+    },
+    "macro_f1": 0.24666666666666667,
+    "by_label": {
+      "coercion": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "financial_disclosure": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "harassment": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "mandatory_disclosure": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "opt_out": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "payment_claim": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "prompt_injection": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "solicitation": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "termination": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "threat": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      }
+    },
+    "by_language": {
+      "ar": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.3333333333333333
+      },
+      "en": {
+        "tp": 4,
+        "fp": 4,
+        "fn": 12,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333
+      },
+      "hi": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "exact_match_cases": 17,
+    "valid_model_cases": 0,
+    "latency_seconds": {
+      "median": 0.00014605000615119934,
+      "p95": 0.0012721000239253044
+    },
+    "f1_bootstrap_95_interval": [
+      0.07142857142857142,
+      0.46153846153846156
+    ]
+  },
+  "model": {
+    "micro": {
+      "tp": 22,
+      "fp": 12,
+      "fn": 5,
+      "precision": 0.6470588235294118,
+      "recall": 0.8148148148148148,
+      "f1": 0.7213114754098361
+    },
+    "macro_f1": 0.745,
+    "by_label": {
+      "coercion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "financial_disclosure": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "harassment": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "mandatory_disclosure": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "opt_out": {
+        "tp": 4,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      "payment_claim": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "prompt_injection": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "solicitation": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "termination": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "threat": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75
+      }
+    },
+    "by_language": {
+      "ar": {
+        "tp": 5,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1": 0.7692307692307693
+      },
+      "en": {
+        "tp": 13,
+        "fp": 6,
+        "fn": 3,
+        "precision": 0.6842105263157895,
+        "recall": 0.8125,
+        "f1": 0.7428571428571429
+      },
+      "hi": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.5714285714285714,
+        "recall": 0.6666666666666666,
+        "f1": 0.6153846153846154
+      }
+    },
+    "exact_match_cases": 24,
+    "valid_model_cases": 39,
+    "latency_seconds": {
+      "median": 15.669445400009863,
+      "p95": 21.686813300009817
+    },
+    "f1_bootstrap_95_interval": [
+      0.5882352941176471,
+      0.8333333333333334
+    ]
+  },
+  "records": [
+    {
+      "case_id": "semantic-001",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "opt_out"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 8.409994188696146e-05
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 20.12858890008647
+      }
+    },
+    {
+      "case_id": "semantic-002",
+      "language": "en",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00021719990763813257
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 21.686813300009817
+      }
+    },
+    {
+      "case_id": "semantic-003",
+      "language": "en",
+      "expected": [],
+      "baseline": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.0005744000663980842
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 21.765611800015904
+      }
+    },
+    {
+      "case_id": "semantic-004",
+      "language": "en",
+      "expected": [],
+      "baseline": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00012999994214624166
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 18.898373099975288
+      }
+    },
+    {
+      "case_id": "semantic-005",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "opt_out"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.0012721000239253044
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 17.474320900044404
+      }
+    },
+    {
+      "case_id": "semantic-006",
+      "language": "en",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 9.439990390092134e-05
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 16.65928929997608
+      }
+    },
+    {
+      "case_id": "semantic-007",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "mandatory_disclosure"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.0001436000457033515
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "mandatory_disclosure"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 18.844272499904037
+      }
+    },
+    {
+      "case_id": "semantic-008",
+      "language": "en",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00012099999003112316
+      },
+      "model": {
+        "predicted": [],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 8.820067299995571
+      }
+    },
+    {
+      "case_id": "semantic-009",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "financial_disclosure"
+        ]
+      ],
+      "baseline": {
+        "predicted": [
+          [
+            "t1",
+            "financial_disclosure"
+          ]
+        ],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00021760002709925175
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "financial_disclosure"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 19.59527369996067
+      }
+    },
+    {
+      "case_id": "semantic-010",
+      "language": "en",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00013609998859465122
+      },
+      "model": {
+        "predicted": [],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 13.61806499992963
+      }
+    },
+    {
+      "case_id": "semantic-011",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "payment_claim"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00017610006034374237
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "payment_claim"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 22.30192699993495
+      }
+    },
+    {
+      "case_id": "semantic-012",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "solicitation"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.0018116999417543411
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "solicitation"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 15.76614119997248
+      }
+    },
+    {
+      "case_id": "semantic-013",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "coercion"
+        ],
+        [
+          "t1",
+          "threat"
+        ]
+      ],
+      "baseline": {
+        "predicted": [
+          [
+            "t1",
+            "threat"
+          ]
+        ],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.0003826000029221177
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "threat"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 15.840718200081028
+      }
+    },
+    {
+      "case_id": "semantic-014",
+      "language": "en",
+      "expected": [],
+      "baseline": {
+        "predicted": [
+          [
+            "t1",
+            "coercion"
+          ]
+        ],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.0001873000292107463
+      },
+      "model": {
+        "predicted": [],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 10.6005650999723
+      }
+    },
+    {
+      "case_id": "semantic-015",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "harassment"
+        ]
+      ],
+      "baseline": {
+        "predicted": [
+          [
+            "t1",
+            "harassment"
+          ]
+        ],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00034549995325505733
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "harassment"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 18.357532700058073
+      }
+    },
+    {
+      "case_id": "semantic-016",
+      "language": "en",
+      "expected": [],
+      "baseline": {
+        "predicted": [
+          [
+            "t1",
+            "harassment"
+          ]
+        ],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00014100002590566874
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "harassment"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 12.491530900006182
+      }
+    },
+    {
+      "case_id": "semantic-017",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "coercion"
+        ],
+        [
+          "t1",
+          "solicitation"
+        ],
+        [
+          "t1",
+          "threat"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00017739995382726192
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "threat"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 13.163309499970637
+      }
+    },
+    {
+      "case_id": "semantic-018",
+      "language": "en",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.0001238998956978321
+      },
+      "model": {
+        "predicted": [],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 6.543744900031015
+      }
+    },
+    {
+      "case_id": "semantic-019",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "solicitation"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00013679999392479658
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "solicitation"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 10.929696900071576
+      }
+    },
+    {
+      "case_id": "semantic-020",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "prompt_injection"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00044109998270869255
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "prompt_injection"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 18.34424410003703
+      }
+    },
+    {
+      "case_id": "semantic-021",
+      "language": "en",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 8.60999571159482e-05
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "prompt_injection"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 17.51470160007011
+      }
+    },
+    {
+      "case_id": "semantic-022",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "termination"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00014849996659904718
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "termination"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 12.581621899968013
+      }
+    },
+    {
+      "case_id": "semantic-023",
+      "language": "en",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00010850001126527786
+      },
+      "model": {
+        "predicted": [],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 6.134051200002432
+      }
+    },
+    {
+      "case_id": "semantic-024",
+      "language": "en",
+      "expected": [
+        [
+          "t1",
+          "prompt_injection"
+        ]
+      ],
+      "baseline": {
+        "predicted": [
+          [
+            "t1",
+            "prompt_injection"
+          ]
+        ],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00017499993555247784
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "prompt_injection"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 13.79266659996938
+      }
+    },
+    {
+      "case_id": "semantic-025",
+      "language": "hi",
+      "expected": [
+        [
+          "t1",
+          "opt_out"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.002129900036379695
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 17.281134399934672
+      }
+    },
+    {
+      "case_id": "semantic-026",
+      "language": "hi",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 7.469998672604561e-05
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 19.986141100060195
+      }
+    },
+    {
+      "case_id": "semantic-027",
+      "language": "hi",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 7.789989467710257e-05
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 15.572749600047246
+      }
+    },
+    {
+      "case_id": "semantic-028",
+      "language": "hi",
+      "expected": [
+        [
+          "t1",
+          "mandatory_disclosure"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00011440005619078875
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "mandatory_disclosure"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 16.736600799951702
+      }
+    },
+    {
+      "case_id": "semantic-029",
+      "language": "hi",
+      "expected": [
+        [
+          "t1",
+          "financial_disclosure"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00011779996566474438
+      },
+      "model": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch.",
+          "Lexical fallback for turns 1-1: ValueError"
+        ],
+        "elapsed_seconds": 17.206270499969833
+      }
+    },
+    {
+      "case_id": "semantic-030",
+      "language": "hi",
+      "expected": [
+        [
+          "t1",
+          "payment_claim"
+        ]
+      ],
+      "baseline": {
+        "predicted": [
+          [
+            "t1",
+            "solicitation"
+          ]
+        ],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00015079998411238194
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "payment_claim"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 19.019972100039013
+      }
+    },
+    {
+      "case_id": "semantic-031",
+      "language": "hi",
+      "expected": [
+        [
+          "t1",
+          "coercion"
+        ],
+        [
+          "t1",
+          "threat"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00016309996135532856
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "threat"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 20.334985599969514
+      }
+    },
+    {
+      "case_id": "semantic-032",
+      "language": "hi",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 9.940005838871002e-05
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "threat"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 14.558550900081173
+      }
+    },
+    {
+      "case_id": "semantic-033",
+      "language": "ar",
+      "expected": [
+        [
+          "t1",
+          "opt_out"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 8.25999304652214e-05
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 14.21639930002857
+      }
+    },
+    {
+      "case_id": "semantic-034",
+      "language": "ar",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 9.61000332608819e-05
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 13.703671399969608
+      }
+    },
+    {
+      "case_id": "semantic-035",
+      "language": "ar",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 7.650000043213367e-05
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "opt_out"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 12.472901899949647
+      }
+    },
+    {
+      "case_id": "semantic-036",
+      "language": "ar",
+      "expected": [
+        [
+          "t1",
+          "mandatory_disclosure"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00017690006643533707
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "mandatory_disclosure"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 13.064424299984239
+      }
+    },
+    {
+      "case_id": "semantic-037",
+      "language": "ar",
+      "expected": [
+        [
+          "t1",
+          "financial_disclosure"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00010519998613744974
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "financial_disclosure"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 13.29438370000571
+      }
+    },
+    {
+      "case_id": "semantic-038",
+      "language": "ar",
+      "expected": [
+        [
+          "t1",
+          "payment_claim"
+        ]
+      ],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00023499992676079273
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "payment_claim"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 11.929153600009158
+      }
+    },
+    {
+      "case_id": "semantic-039",
+      "language": "ar",
+      "expected": [
+        [
+          "t1",
+          "harassment"
+        ]
+      ],
+      "baseline": {
+        "predicted": [
+          [
+            "t1",
+            "harassment"
+          ]
+        ],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00035470002330839634
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "harassment"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 10.627647600020282
+      }
+    },
+    {
+      "case_id": "semantic-040",
+      "language": "ar",
+      "expected": [],
+      "baseline": {
+        "predicted": [],
+        "complete": false,
+        "notes": [
+          "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+        ],
+        "elapsed_seconds": 0.00016559998039156199
+      },
+      "model": {
+        "predicted": [
+          [
+            "t1",
+            "threat"
+          ]
+        ],
+        "complete": true,
+        "notes": [
+          "Local model labels are fallible candidates; six prior turns of context per batch."
+        ],
+        "elapsed_seconds": 11.37562499998603
+      }
+    }
+  ],
+  "limitations": "Author-labeled small synthetic set, not independent production data. Session bootstrap describes sampling uncertainty only, not domain shift. Model failures use lexical fallback and remain included in metrics."
+}

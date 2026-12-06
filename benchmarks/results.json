@@ -3,42 +3,42 @@
   "python": "3.13.5",
   "platform": "Windows-11-10.0.26300-SP0",
   "logical_cpus": 12,
-  "policy_digest": "57824cce075c1237b05b770aec3838a40211251eeb510259bfbea388b993cccb",
-  "source_digest": "30f53b84887bb0b3e9857eb14c4bdda50dcf53b042758c1fd1465f863b03c27b",
+  "policy_digest": "89060a53ab6f2c6bb498e846591e29fec8223bef3fda5cd18b63955be2ba9c3c",
+  "source_digest": "3022408ce5e1572bf8fa89460fbbae3b0bac057f0ca148f7e0aa8dec02d4731b",
   "turns_per_session": 40,
   "assumptions": "Synthetic repeated-shape English conversations; warm filesystem cache; no network or disk report persistence. Thread workers, not processes.",
   "serial_latency_ms": {
-    "median": 0.8185499464161694,
-    "p95": 1.4034999767318368,
-    "p99": 2.5846000062301755
+    "median": 1.0583500261418521,
+    "p95": 2.7541000163182616,
+    "p99": 4.790700040757656
   },
   "workloads": [
     {
       "sessions": 250,
       "workers": 1,
-      "elapsed_seconds": 0.27697300002910197,
-      "sessions_per_second": 902.6150562463927
+      "elapsed_seconds": 0.9422643000725657,
+      "sessions_per_second": 265.31834006737495
     },
     {
       "sessions": 250,
       "workers": 4,
-      "elapsed_seconds": 0.24526850006077439,
-      "sessions_per_second": 1019.2911031708238
+      "elapsed_seconds": 0.3580223999451846,
+      "sessions_per_second": 698.2803311699953
     },
     {
       "sessions": 2500,
       "workers": 1,
-      "elapsed_seconds": 2.902189200045541,
-      "sessions_per_second": 861.4186835099415
+      "elapsed_seconds": 3.8748600999824703,
+      "sessions_per_second": 645.1845835702068
     },
     {
       "sessions": 2500,
       "workers": 4,
-      "elapsed_seconds": 2.720272900070995,
-      "sessions_per_second": 919.0254404014956
+      "elapsed_seconds": 3.644969500019215,
+      "sessions_per_second": 685.8767953989247
     }
   ],
-  "python_tracemalloc_peak_bytes": 383103,
+  "python_tracemalloc_peak_bytes": 392077,
   "target_average_calls_per_second": 1.1574074074074074,
   "limitations": "Average target excludes peak arrivals. Synthetic throughput does not establish production capacity. Tracemalloc excludes native memory and is measured in a separate run."
 }

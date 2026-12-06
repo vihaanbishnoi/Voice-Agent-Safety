@@ -1,6 +1,6 @@
 {
   "scope": "Author-created diagnostic set; no independent holdout, no production accuracy claim.",
-  "policy_digest": "57824cce075c1237b05b770aec3838a40211251eeb510259bfbea388b993cccb",
+  "policy_digest": "89060a53ab6f2c6bb498e846591e29fec8223bef3fda5cd18b63955be2ba9c3c",
   "lexical_opt_out": {
     "tp": 4,
     "fp": 2,
