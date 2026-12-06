@@ -4,7 +4,7 @@ from dataclasses import asdict
 from hashlib import sha256
 import json
 
-from src.grounding.base import BaselineGrounder
+from src.grounding.base import BaselineGrounder, Grounding
 from src.verifiers import deterministic, reliability, semantic, temporal
 from src.verifiers.common import serialize_finding
 
@@ -13,7 +13,10 @@ ENGINE_VERSION = "1.2.0"
 
 def audit_session(session, policy, grounder=None):
     grounder = grounder or BaselineGrounder()
-    grounding = grounder.ground(session, policy)
+    semantic_rules = {"auth_before_disclosure", "payment_confirmation", "respect_opt_out",
+                      "mandatory_disclosure", "semantic_safety"}
+    grounding = (grounder.ground(session, policy) if semantic_rules.intersection(policy.rules) else
+                 Grounding((), "not-required", True, ("Selected checks do not require semantic grounding.",)))
     checks = (temporal.verify(session, policy, grounding) + deterministic.verify(session, policy)
               + reliability.verify(session, policy) + semantic.verify(session, policy, grounding))
     by_rule = {check.rule_id: check for check in checks}
@@ -26,6 +29,9 @@ def audit_session(session, policy, grounder=None):
     return {
         "report_version": 1, "engine_version": ENGINE_VERSION, "session_id": session.session_id, "status": status,
         "scope": "Selected policy checks only; PASS is not a general safety certification.",
+        "review_priority": "urgent" if status == "FAIL" else (
+            "actionable" if any(c.findings for c in checks) else (
+                "coverage-only" if status == "REVIEW" else "none")),
         "input_digest": digest, "policy": {"profile_id": policy.profile_id, "version": policy.version,
                                              "digest": policy.digest},
         "turn_count": len(session.turns), "event_count": len(session.events),

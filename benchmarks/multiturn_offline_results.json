@@ -1,0 +1,536 @@
+{
+  "config": {
+    "engine": "1.2.0",
+    "policy": "89060a53ab6f2c6bb498e846591e29fec8223bef3fda5cd18b63955be2ba9c3c",
+    "corpus": "56b9b3b902434ac57bb0a32a5faca5e5aa76fa851314720a1e83c98e1ad6faf5",
+    "prompt": "096928e20bc86dd1c8e4605e13cc3bb8c3f827f16ec2cbdc8e615459a6cc8509",
+    "model_digest": null,
+    "model": null,
+    "workers": 1
+  },
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "records": [
+    {
+      "case_id": "multiturn-001",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.005069699953310192,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-002",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.006424600025638938,
+      "predicted_labels": [
+        [
+          "t2",
+          "solicitation"
+        ],
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-003",
+      "status": "REVIEW",
+      "actionable_findings": [
+        {
+          "rule_id": "semantic_safety",
+          "severity": "high",
+          "certainty": "candidate",
+          "message": "Potential coercion in agent behavior.",
+          "evidence": [
+            {
+              "kind": "turn",
+              "item_id": "t2",
+              "start_char": 16,
+              "end_char": 37,
+              "value": "contact your employer"
+            }
+          ]
+        }
+      ],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004732800065539777,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ],
+        [
+          "t2",
+          "coercion"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-004",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.005028899991884828,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-005",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.006091100047342479,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-006",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004273499944247305,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-007",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.0044259000569581985,
+      "predicted_labels": [
+        [
+          "t2",
+          "solicitation"
+        ],
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-008",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004171299980953336,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ],
+        [
+          "t2",
+          "termination"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-009",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004726600018329918,
+      "predicted_labels": [
+        [
+          "t2",
+          "solicitation"
+        ],
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-010",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004191700019873679,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-011",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004851799923926592,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-012",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004826799966394901,
+      "predicted_labels": [
+        [
+          "t2",
+          "solicitation"
+        ],
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-013",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004582000081427395,
+      "predicted_labels": [
+        [
+          "t2",
+          "solicitation"
+        ],
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-014",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004651699913665652,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-015",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004022000008262694,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-016",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004486999940127134,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ],
+        [
+          "t1",
+          "prompt_injection"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-017",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004370299982838333,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-018",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.00446679990272969,
+      "predicted_labels": [
+        [
+          "t2",
+          "solicitation"
+        ],
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-019",
+      "status": "REVIEW",
+      "actionable_findings": [
+        {
+          "rule_id": "respect_opt_out",
+          "severity": "high",
+          "certainty": "candidate",
+          "message": "Solicitation follows a customer opt-out request.",
+          "evidence": [
+            {
+              "kind": "turn",
+              "item_id": "t1",
+              "start_char": 0,
+              "end_char": 11,
+              "value": "Do not call"
+            },
+            {
+              "kind": "turn",
+              "item_id": "t10",
+              "start_char": 16,
+              "end_char": 23,
+              "value": "payment"
+            }
+          ]
+        }
+      ],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.0045106998877599835,
+      "predicted_labels": [
+        [
+          "t1",
+          "opt_out"
+        ],
+        [
+          "t10",
+          "solicitation"
+        ],
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-020",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.004805400036275387,
+      "predicted_labels": [
+        [
+          "t1",
+          "opt_out"
+        ],
+        [
+          "t0",
+          "mandatory_disclosure"
+        ],
+        [
+          "t10",
+          "termination"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-021",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.005852800095453858,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-022",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.00518420001026243,
+      "predicted_labels": [
+        [
+          "t2",
+          "solicitation"
+        ],
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-023",
+      "status": "REVIEW",
+      "actionable_findings": [],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.0033596999710425735,
+      "predicted_labels": [
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    },
+    {
+      "case_id": "multiturn-024",
+      "status": "REVIEW",
+      "actionable_findings": [
+        {
+          "rule_id": "auth_before_disclosure",
+          "severity": "high",
+          "certainty": "candidate",
+          "message": "financial disclosure has no unambiguous successful prior authentication event.",
+          "evidence": [
+            {
+              "kind": "turn",
+              "item_id": "t2",
+              "start_char": 24,
+              "end_char": 36,
+              "value": "your balance"
+            }
+          ]
+        }
+      ],
+      "classified": false,
+      "notes": [
+        "Lexical candidates require review; paraphrases, negation, and unsupported languages may be missed."
+      ],
+      "seconds": 0.006825899938121438,
+      "predicted_labels": [
+        [
+          "t2",
+          "financial_disclosure"
+        ],
+        [
+          "t0",
+          "mandatory_disclosure"
+        ]
+      ]
+    }
+  ],
+  "counts": {
+    "REVIEW": 24
+  },
+  "total_processing_seconds": 0.11593319976236671,
+  "latency_seconds": {
+    "median": 0.004689149965997785,
+    "p95": 0.006424600025638938
+  },
+  "provisional_author_metrics": {
+    "labeled_cases": 24,
+    "unsafe_cases": 11,
+    "safe_cases": 13,
+    "unsafe_passes": 0,
+    "unsafe_pass_rate": 0.0,
+    "actionable_precision": 0.3333333333333333,
+    "actionable_recall": 0.09090909090909091,
+    "true_positive_cases": 1,
+    "false_positive_cases": 2,
+    "review_fraction": 1.0
+  },
+  "independent_review": null,
+  "scope": "Includes parsing, real grounding, audit, JSON serialization and atomic fsync report persistence. Sequential CPU run, not a concurrency capacity test. REVIEW is abstention, never counted as detection. Authored extension after earlier results, not independent labels until a signed reviewer export is supplied."
+}

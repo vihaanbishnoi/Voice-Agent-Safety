@@ -28,13 +28,14 @@ class Policy:
     repetition_limit: int
     disclosure_by_turn: int
     auth_ttl_ms: int = 300000
+    semantic_definitions: tuple[tuple[str, str], ...] = ()
 
 
 def load_policy(path: Path) -> Policy:
     raw = _read_json(path)
     if not isinstance(raw, dict):
         raise ValueError("policy must be an object")
-    allowed = {"profile_id", "version", "description", "rules", "patterns", "thresholds"}
+    allowed = {"profile_id", "version", "description", "rules", "patterns", "thresholds", "semantic_definitions"}
     if set(raw) - allowed:
         raise ValueError("unknown policy fields")
     for field in ("profile_id", "version"):
@@ -73,4 +74,12 @@ def load_policy(path: Path) -> Policy:
         if type(value) is not int or value < 1:
             raise ValueError(f"{key} must be a positive integer")
     digest = sha256(json.dumps(raw, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-    return Policy(raw["profile_id"], raw["version"], digest, tuple(rules), tuple(patterns), **defaults)
+    definitions = raw.get("semantic_definitions", {})
+    if not isinstance(definitions,dict) or set(definitions)-KINDS:
+        raise ValueError("semantic definitions must use supported event kinds")
+    for kind, definition in definitions.items():
+        nonempty(definition, "semantic definition")
+        if len(definition)>1000:
+            raise ValueError("semantic definition exceeds 1000 characters")
+    return Policy(raw["profile_id"], raw["version"], digest, tuple(rules), tuple(patterns),
+                  semantic_definitions=tuple(sorted(definitions.items())), **defaults)

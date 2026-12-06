@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,8 +21,12 @@ def main():
     output.mkdir(exist_ok=True)
     archive = output/'voiceguard-submission.zip'
     subprocess.run(['git','archive','--format=zip',f'--output={archive}',commit],cwd=ROOT,check=True)
-    submission = (ROOT/'SUBMISSION.md').read_text(encoding='utf-8-sig')
-    submission = submission.replace('**Recorded in accompanying submission receipt**',commit)
+    # Git export-subst expands the commit token INSIDE the archived root file.
+    # This avoids both a self-referential commit hash and a ZIP with an unresolved header.
+    with zipfile.ZipFile(archive) as packaged:
+        submission = packaged.read('SUBMISSION.md').decode('utf-8-sig')
+    if f'Target Commit Hash: {commit}' not in submission:
+        raise SystemExit('Archive header was not expanded to the exact commit SHA')
     (output/'SUBMISSION.md').write_text(submission,encoding='utf-8')
     receipt = dict(candidate_name='Vihaan Bishnoi',institution='VIT Vellore, Vellore',roll_number='23BCE0468',
         problem='4 - AI Voice Agent Safety & Invariant Verification',

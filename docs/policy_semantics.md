@@ -22,4 +22,4 @@ Observations must reference a turn with the appropriate speaker. The demo's `dem
 
 `operations.yaml` selects only repetition/delay/overlap. `general.yaml` selects all nine checks. India/UAE use the same illustrative business policies with distinct identities; they do not encode verified law. Changing a profile never changes the meaning of previously stored policy digests.
 
-A confirmed violation dominates REVIEW in the final result. Lexical-only general coverage remains partial even when no findings exist. Valid full model classification can complete the selected semantic scope without claiming universal safety. Empty findings is not synonymous with PASS. Reports include the scope of each check so reviewers can see what was and was not evaluated.
+A confirmed violation dominates REVIEW in the final result. Lexical-only general coverage remains partial even when no findings exist. Valid full model classification records protocol completion only. Unvalidated semantic absence still requires REVIEW; it cannot produce PASS. Empty findings is not synonymous with PASS. Reports include the scope of each check so reviewers can see what was and was not evaluated.

@@ -18,7 +18,7 @@ Or use `make run`. The demo audits eight fictional calls and writes:
 - `output/demo_reports.json`: full findings, evidence, policy hashes, and coverage.
 - `output/demo_sessions.jsonl`: example batch input. Embedded trust flags are discarded when re-ingested; use operator-selected backend sidecars for trusted evidence.
 
-Expected demo results: **3 FAIL, 4 REVIEW, 1 PASS**. The PASS uses the narrow `operations` profile, which checks only timing and exact repetition. The general profile stays REVIEW in lexical-only mode when semantic coverage is incomplete. With valid full model classification it can PASS its selected scope; card/email checks do not cover every kind of PII.
+Expected demo results: **3 FAIL, 4 REVIEW, 1 PASS**. The PASS uses the narrow `operations` profile, which checks only timing and exact repetition. The general profile abstains on unvalidated semantic absence even when the model classifies every turn successfully. A valid JSON response is not proof of safety. Card/email checks do not cover every kind of PII.
 
 ## Container execution
 
@@ -122,7 +122,7 @@ See [measured results](benchmarks/results.json) and [diagnostics](benchmarks/eva
 
 The 14-case authored multilingual opt-out diagnostic produced **66.7% precision / 44.4% recall** for lexical candidates. This deliberately exposes paraphrase misses and negation/quotation false alarms; it is not an independent held-out benchmark. All 300 randomized response-delay boundary cases passed. Do not confuse numeric invariant correctness with semantic accuracy.
 
-The frozen 40-case semantic evaluation improved micro-F1 from **27.0% lexical to 72.1% Qwen3 4B**, with **64.7% precision / 81.5% recall** and 39/40 valid model responses. All three coercion cases were missed. CPU latency was 15.67 seconds median / 21.69 seconds p95 per case. The optional full model demo took **265.35 seconds**, including one timeout fallback; it does not meet the three-minute target on this host. The default offline demo does. See [evaluation and failure analysis](docs/semantic_evaluation.md) and [validation record](docs/validation.md). **110 tests pass locally and in Docker.**
+The frozen 40-case semantic evaluation improved micro-F1 from **27.0% lexical to 72.1% Qwen3 4B**, with **64.7% precision / 81.5% recall** and 39/40 valid model responses. All three coercion cases were missed. CPU latency was 15.67 seconds median / 21.69 seconds p95 per case. The optional full model demo took **265.35 seconds**, including one timeout fallback; it does not meet the three-minute target on this host. The default offline demo does. See [evaluation and failure analysis](docs/semantic_evaluation.md) and [validation record](docs/validation.md). Those measurements describe engine 1.1; engine 1.2 adds conservative acceptance and durable queuing. Current checks are recorded in the validation document.
 
 ## Repository and submission
 
@@ -138,3 +138,16 @@ Research influences and verified primary links are in [the literature review](do
 Backend exports can be signed with `python -m src.ingestion.signatures --input events.json --output events.sig.json --key-env VOICEGUARD_BACKEND_KEY`. Audit them with `--trusted-events events.json --events-signature events.sig.json --key-env VOICEGUARD_BACKEND_KEY`. The environment variable supplies a secret of at least 32 bytes; verification covers exact file bytes before parsing. A valid signature establishes integrity, not the truth of every logged assertion. See the input contract for key and scope semantics.
 
 `.github/workflows/ci.yml` pins action commits and defines Windows/Linux tests plus a Docker build. `python scripts/check_submission.py` verifies the required files, eight write-up sections, metadata, and 800-word limit. Remote CI execution remains pending until GitHub publication.
+
+
+## Engine 1.2: assurance, durable operation and reviewer evidence
+
+Semantic protocol completion no longer permits automatic safety clearance. Reports distinguish `all_turns_classified` from `negative_assurance_validated`, and prioritize confirmed failures, actionable candidates and coverage-only reviews. Zero false PASS achieved by abstaining is not detection accuracy or review automation.
+
+`python -m src.queue` provides a bounded durable SQLite work queue, fenced leases, retry/dead-letter states and append-only reviewer dispositions. See [operating guide and live defense exercises](docs/operations_and_defense.md). Existing file polling remains available for simple local deployments.
+
+The new 24-case English/Hinglish multi-turn extension is frozen separately from the original 40-case evaluation. `python scripts/build_review_sheet.py` generates a blinded labeling form. A reviewer export can be scored with `python benchmarks/evaluate_multiturn.py --model qwen3:4b --resume --review-labels PATH`. Metrics distinguish case-level actionable alerts, unsafe PASS, abstention and runtime including durable report writes. Single-reviewer authored data is not independent external validation.
+
+Run `python benchmarks/queue_load.py` for five repeated 1x/10x burst workloads with bounded admission, concurrent workers and persisted reports. This measures the offline durable path; real model inference is measured separately. Run `python scripts/verify_model_runtime.py` before optional semantic evaluation.
+
+The source `SUBMISSION.md` contains Git's `$Format:%H$` export token. `python scripts/submission_receipt.py` uses `git archive` to expand the exact SHA **inside the archived root SUBMISSION.md**, then verifies it. Submit the generated write-up and receipt with the exact GitHub commit link. The source token is necessary because a Git commit cannot contain its own hash literally.

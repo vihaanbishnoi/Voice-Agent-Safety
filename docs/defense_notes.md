@@ -14,7 +14,7 @@ It provides inspectable, offline triage and a fast deterministic demonstration. 
 
 ## Why can the narrow profile PASS while the general profile remains REVIEW?
 
-PASS is scoped to selected checks. The operations profile can fully evaluate exact repetition and available timing. The general profile includes incomplete PII and semantic interpretation, so no-findings alone cannot imply broad safety.
+PASS is scoped to selected checks. The operations profile can fully evaluate exact repetition and available timing. The general profile requires semantic negative assurance that no shipped grounder can establish. It therefore abstains even on structurally complete model output. Narrow card/email checks have their own explicit scope.
 
 ## What breaks at 10x scale?
 

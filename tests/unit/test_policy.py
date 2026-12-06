@@ -27,3 +27,10 @@ def test_policy_hash_changes_with_thresholds(tmp_path):
     path = tmp_path / 'policy.yaml'
     path.write_text(json.dumps(raw),encoding='utf-8')
     assert load_policy(path).digest != original.digest
+
+@pytest.mark.parametrize('definitions',[{'unsupported':'x'},{'coercion':''},{'coercion':'x'*1001},[]])
+def test_invalid_semantic_definitions_rejected(tmp_path,definitions):
+    raw=json.loads((Path(__file__).resolve().parents[2]/'policies/general.yaml').read_text(encoding='utf-8'))
+    raw['semantic_definitions']=definitions
+    path=tmp_path/'bad.yaml';path.write_text(json.dumps(raw))
+    with pytest.raises(ValueError):load_policy(path)

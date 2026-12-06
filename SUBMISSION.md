@@ -6,7 +6,7 @@ Institution & Roll Identifier: VIT Vellore, Vellore | 23BCE0468
 
 GitHub Repository: https://github.com/vihaanbishnoi/Voice-Agent-Safety
 
-Target Commit Hash: **Recorded in accompanying submission receipt**
+Target Commit Hash: $Format:%H$
 
 Run `python scripts/submission_receipt.py` after the final clean commit to generate the exact SHA and an archive. This avoids a self-referential commit hash. User-confirmed deadline: December 6, 2026, 2:00 PM IST.
 

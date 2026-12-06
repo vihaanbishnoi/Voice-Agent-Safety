@@ -1,0 +1,13 @@
+{
+  "ollama_version": "0.17.1",
+  "model_lock": "models/grounding.lock.json",
+  "python": "3.13.5",
+  "decode": {
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "num_predict": 1024,
+    "think": false
+  },
+  "scope": "Identity and decoding reproducibility; numerical output may vary across hardware. Install this Ollama version separately; weights are optional and not bundled."
+}

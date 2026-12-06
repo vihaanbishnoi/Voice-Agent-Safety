@@ -1,5 +1,7 @@
 # Validation record
 
+The measurements below are the preserved engine 1.1 baseline. Engine 1.2 results, durable queue measurements and human-reviewed multi-turn evaluation are recorded separately as they complete.
+
 ## Executed checks
 
 - Windows Python 3.13.5: **110 tests passed in 7.69 seconds** on the final regression run.

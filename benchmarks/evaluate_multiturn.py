@@ -74,7 +74,7 @@ def main():
         counts=dict(Counter(r['status'] for r in rows)),total_processing_seconds=sum(elapsed),
         latency_seconds=dict(median=statistics.median(elapsed),p95=elapsed[min(len(elapsed)-1,int(.95*len(elapsed)))]),
         provisional_author_metrics=metrics(rows,provisional),independent_review=None,
-        scope='Includes parsing, real grounding, audit, JSON serialization and atomic fsync report persistence. Sequential CPU run, not a concurrency capacity test. REVIEW is abstention, never counted as detection. Authored extension after earlier results, not independent labels until a signed reviewer export is supplied.')
+        scope='Includes parsing, real grounding, audit, JSON serialization and atomic fsync report persistence. Sequential CPU run, not a concurrency capacity test. REVIEW is abstention, never counted as detection. Authored extension after earlier results, not independent labels until a reviewer export is supplied.')
     if args.review_labels:
         review=json.loads(args.review_labels.read_text())
         assert review['corpus_sha256']==digest

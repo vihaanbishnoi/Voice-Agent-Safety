@@ -112,7 +112,12 @@ class OllamaGrounder:
 
     def ground(self, session, policy):
         baseline = BaselineGrounder().ground(session, policy)
+        prompt = SYSTEM_PROMPT
+        if policy.semantic_definitions:
+            # Operator policy is trusted configuration; transcript remains untrusted data.
+            prompt += " Operator category definitions override the defaults: " + json.dumps(dict(policy.semantic_definitions),ensure_ascii=False)
         metadata = (("prompt_version",PROMPT_VERSION),("prompt_digest",PROMPT_DIGEST),
+                    ("effective_prompt_digest",sha256(prompt.encode()).hexdigest()),
                     ("model",self.model),("expected_model_digest",self.expected_digest or "not-pinned"))
         facts = observed_facts(session)
         seen = {(f.kind,f.turn_index) for f in facts}
@@ -137,12 +142,12 @@ class OllamaGrounder:
                 if remaining <= 0:
                     raise TimeoutError("session deadline exhausted")
                 # UTF-8 bound plus fixed context allocation avoids silently truncating large transcripts.
-                if len(document.encode()) + len(SYSTEM_PROMPT.encode()) > 6000:
+                if len(document.encode()) + len(prompt.encode()) > 6000:
                     raise ValueError("batch exceeds model context budget")
                 payload = {"model":self.model,"stream":False,"think":False,"format":SCHEMA,
                     "keep_alive":"10m",
                     "options":{"temperature":0,"seed":0,"num_predict":1024,"num_ctx":8192},
-                    "messages":[{"role":"system","content":SYSTEM_PROMPT},
+                    "messages":[{"role":"system","content":prompt},
                                 {"role":"user","content":document}]}
                 envelope = self._request("chat",payload,min(self.timeout,remaining))
                 if envelope.get("done") is not True or envelope.get("done_reason")=="length":
