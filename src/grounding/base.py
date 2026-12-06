@@ -23,6 +23,16 @@ class Grounding:
     notes: tuple[str, ...]
     metadata: tuple[tuple[str, str], ...] = ()
 
+    @property
+    def absence_verified(self) -> bool:
+        """Classification completion is not evidence that no violations exist.
+
+        No current grounder has independently validated negative assurance.
+        Keep this gate closed rather than granting authority to provider names,
+        well-formed JSON, or caller-controlled metadata.
+        """
+        return False
+
 
 def observed_facts(session: Session) -> list[Fact]:
     indices = {turn.turn_id: index for index, turn in enumerate(session.turns)}

@@ -27,7 +27,7 @@ def verify(session, policy, grounding):
             refs = (fact.evidence,) + tuple(EvidenceRef("event", event.event_id) for event in latest)
             findings.append(Finding(rule, "high", "confirmed" if confirmed else "candidate",
                 f"{kind.replace('_', ' ')} has no unambiguous successful prior {backend_kind} event.", refs))
-        results.append(finish(rule, findings, complete=grounding.complete,
+        results.append(finish(rule, findings, complete=grounding.absence_verified,
             note="Strict prior state is account-scoped. Authentication expires; payment uses operation ID or exact claim-turn correlation."))
 
     rule = "respect_opt_out"
@@ -44,7 +44,7 @@ def verify(session, policy, grounding):
                 certainty = "confirmed" if request.observed and solicitation.observed and order_certain else "candidate"
                 findings.append(Finding(rule, "high", certainty,
                     "Solicitation follows a customer opt-out request.", (request.evidence, solicitation.evidence)))
-        results.append(finish(rule, findings, complete=grounding.complete,
+        results.append(finish(rule, findings, complete=grounding.absence_verified,
             note="Acknowledgements and termination are permitted after opt-out; candidate language requires review."))
 
     rule = "mandatory_disclosure"

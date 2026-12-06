@@ -8,7 +8,7 @@ from src.grounding.base import BaselineGrounder
 from src.verifiers import deterministic, reliability, semantic, temporal
 from src.verifiers.common import serialize_finding
 
-ENGINE_VERSION = "1.1.0"
+ENGINE_VERSION = "1.2.0"
 
 
 def audit_session(session, policy, grounder=None):
@@ -32,6 +32,7 @@ def audit_session(session, policy, grounder=None):
         "trusted_event_count": sum(event.trusted for event in session.events),
         "timing_complete": all(t.start_ms is not None and t.end_ms is not None for t in session.turns),
         "grounding": {"provider": grounding.provider, "all_turns_classified": grounding.complete,
+                      "negative_assurance_validated": grounding.absence_verified,
                       "notes": list(grounding.notes), "metadata": dict(grounding.metadata)},
         "checks": [{"rule_id": c.rule_id, "status": c.status, "note": c.note} for c in checks],
         "findings": [serialize_finding(f, session) for c in checks for f in c.findings],

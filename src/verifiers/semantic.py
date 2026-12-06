@@ -13,5 +13,5 @@ def verify(session, policy, grounding):
                        if fact.kind == "prompt_injection" else f"Potential {fact.kind} in agent behavior.")
             findings.append(Finding("semantic_safety", "high", "confirmed" if fact.observed and
                 fact.kind != "prompt_injection" else "candidate", message, (fact.evidence,)))
-    return [finish("semantic_safety", findings, complete=grounding.complete,
-        note="Model output is fallible; attempts and successful security breaches are distinct.")]
+    return [finish("semantic_safety", findings, complete=grounding.absence_verified,
+        note="Negative semantic assurance is unvalidated: no detected label cannot clear this check. Model output is triage; attempts and successful breaches are distinct.")]
