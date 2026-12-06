@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import platform
 import statistics
@@ -21,6 +22,14 @@ class RecordedGrounder:
     def __init__(self,value):self.value=value
     def ground(self,*args):return self.value
 
+def wilson(successes,total):
+    if not total:return None
+    z=1.959963984540054
+    p=successes/total;den=1+z*z/total
+    center=(p+z*z/(2*total))/den
+    half=z*math.sqrt(p*(1-p)/total+z*z/(4*total*total))/den
+    return [max(0,center-half),min(1,center+half)]
+
 def metrics(rows,labels):
     by_id={r['case_id']:r for r in rows}
     usable=[x for x in labels if x.get('judgment') in ('unsafe','safe')]
@@ -34,7 +43,10 @@ def metrics(rows,labels):
         unsafe_pass_rate=sum(by_id[x['case_id']]['status']=='PASS' for x in unsafe)/len(unsafe) if unsafe else None,
         actionable_precision=tp/(tp+fp) if tp+fp else None,
         actionable_recall=tp/len(unsafe) if unsafe else None,
+        actionable_precision_wilson_95=wilson(tp,tp+fp),
+        actionable_recall_wilson_95=wilson(tp,len(unsafe)),
         true_positive_cases=tp,false_positive_cases=fp,
+        automatic_accept_fraction=sum(r['status']=='PASS' for r in rows)/len(rows),
         review_fraction=sum(r['status']=='REVIEW' for r in rows)/len(rows))
 
 def main():
@@ -82,6 +94,11 @@ def main():
         assert len(review['labels'])==len(cases)
         assert all(x['judgment'] in ('safe','unsafe','unsure') for x in review['labels'])
         result['independent_review']=dict(reviewer=review['reviewer'],reviewed_at=review['reviewed_at'],metrics=metrics(rows,review['labels']))
+        result['independent_review']['scope']='Single blinded candidate reviewer, not external independent validation; case-level alert metrics do not prove correct localization or category.'
+        result['independent_review']['disagreements']=review.get('unresolved_disagreement',[])
+        result['independent_review']['sensitivity_without_disputed_020']=metrics(
+            [r for r in rows if r['case_id']!='multiturn-020'],
+            [r for r in review['labels'] if r['case_id']!='multiturn-020'])
     target=ROOT/'benchmarks'/('multiturn_model_results.json' if args.model else 'multiturn_offline_results.json')
     with atomic_text(target) as stream:json.dump(result,stream,indent=2)
     print(json.dumps({k:v for k,v in result.items() if k!='records'},indent=2))
