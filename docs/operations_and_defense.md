@@ -38,3 +38,11 @@ Install Ollama 0.17.1 and the model in `models/grounding.lock.json`. Run `python
 5. Explain the complete inference-plus-persistence measurement separately from the fast offline throughput measurement. Never multiply offline throughput into a semantic capacity claim.
 
 These exercises prepare a defense; they cannot establish that the candidate understands the system until performed independently.
+
+## Connection lifetime and persistence costs
+
+The queue now offers `worker_connection()` to reuse a thread-owned SQLite connection for a producer or worker loop. It retains `synchronous=FULL`, never shares a connection across threads, rolls back rejected transactions, and closes the connection when the scope exits. Standalone operations still close their connections automatically. The CLI worker uses this scope. Tests cover cached-connection rollback after backpressure and simultaneous thread isolation.
+
+The original per-operation-connection benchmark was interrupted after seven complete measurements when connection churn was identified. All completed timings are preserved in `benchmarks/queue_baseline_partial.json`; they are not claimed as a full repeated baseline. The optimized run starts its five repetitions from scratch. Comparison with the partial baseline is observational rather than a controlled paired speedup experiment.
+
+The admission cap bounds unfinished work, not retained completed history or total database size. Production retention/deletion policy, backup, authorization and disk-space alarms remain necessary. Benchmark database bytes include live database/journal files at measurement time and are not a storage forecast for real calls.

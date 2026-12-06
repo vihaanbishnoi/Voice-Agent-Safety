@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import secrets
 import sqlite3
+from threading import local
 import time
 
 from src.grounding.ollama import OllamaGrounder, PROMPT_DIGEST
@@ -31,6 +32,7 @@ class AuditQueue:
         if type(max_pending) is not int or max_pending < 1:
             raise ValueError("max_pending must be positive")
         self.max_pending = max_pending
+        self._local = local()
         with self.connect() as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(
@@ -48,13 +50,36 @@ class AuditQueue:
 
     @contextmanager
     def connect(self):
-        db = sqlite3.connect(self.path, timeout=30, isolation_level=None)
-        db.row_factory = sqlite3.Row
-        db.execute("PRAGMA synchronous=FULL")
+        reuse = getattr(self._local, "reuse", False)
+        db = getattr(self._local, "db", None) if reuse else None
+        if db is None:
+            db = sqlite3.connect(self.path, timeout=30, isolation_level=None)
+            db.row_factory = sqlite3.Row
+            db.execute("PRAGMA synchronous=FULL")
+            if reuse:
+                self._local.db = db
         try:
             yield db
+        except BaseException:
+            if db.in_transaction:
+                db.rollback()
+            raise
         finally:
-            db.close()
+            if not reuse:
+                db.close()
+
+    @contextmanager
+    def worker_connection(self):
+        """Reuse one FULL-synchronous connection per thread; close on scope exit."""
+        previous = getattr(self._local, "reuse", False)
+        self._local.reuse = True
+        try:
+            yield self
+        finally:
+            self._local.reuse = previous
+            if not previous and hasattr(self._local, "db"):
+                self._local.db.close()
+                del self._local.db
 
     def enqueue(self, payload, config, now=None):
         parse_session(payload)  # Embedded trust flags cannot grant backend authority.
@@ -285,12 +310,13 @@ def main():
                     stream.write(json.dumps(report) + "\n")
         else:
             policy = load_policy(args.policy)
-            while True:
-                worked = work_once(queue, policy)
-                if args.once:
-                    break
-                if not worked:
-                    time.sleep(1)
+            with queue.worker_connection():
+                while True:
+                    worked = work_once(queue, policy)
+                    if args.once:
+                        break
+                    if not worked:
+                        time.sleep(1)
     except (ValueError, OSError) as exc:
         p.exit(2, str(exc) + "\n")
     except KeyboardInterrupt:

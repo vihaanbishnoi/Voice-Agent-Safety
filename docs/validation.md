@@ -1,5 +1,18 @@
 # Validation record
 
+## Current engine 1.2
+
+- Final local regression: **133 passed in 8.81 seconds**; default demo **0.0443 seconds**, 3 FAIL / 4 REVIEW / 1 scoped PASS.
+- Hosted [run 47615873737](https://github.com/vihaanbishnoi/Voice-Agent-Safety/actions/runs/47615873737) passed Windows, Linux and Docker on the code before the final connection-scope optimization. The final submitted commit is also checked in Actions; consult its exact SHA.
+- Full model evaluation: 24 multi-turn calls, 22 complete classifications, two fallback cases. Human case-alert precision 61.1%, recall 91.7%; review fraction 100%, automatic acceptance 0%. See [review evidence](multiturn_evaluation.md).
+- Repeated durable queue: 20 completed runs / 11,000 calls; five repeats per configuration, maximum 32 unfinished jobs. One/four-worker 1,000-call means 83.8/68.1 calls/second. See [performance and intervals](queue_performance.md).
+- Actual two-worker model/storage probe: four calls in 110.624 seconds, all four classified. This earlier queue implementation's measurement is preserved rather than relabeled after optimization.
+- Runtime identity verified: Ollama 0.17.1 and the pinned Qwen digest matched. [Environment](../benchmarks/environment.json) records host hardware.
+- The archive's root SUBMISSION.md is checked for an expanded exact SHA; its checksum and a clean extracted demo are verified during final packaging.
+
+## Preserved engine 1.1 baseline
+
+
 The measurements below are the preserved engine 1.1 baseline. Engine 1.2 results, durable queue measurements and human-reviewed multi-turn evaluation are recorded separately as they complete.
 
 ## Executed checks

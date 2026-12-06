@@ -110,6 +110,8 @@ Batch queues submit at most twice the worker count; state is isolated by session
 
 ## Tests and measurements
 
+Start with the [rubric evidence map](docs/rubric_evidence.md), [human-reviewed multi-turn results](docs/multiturn_evaluation.md), and [operating/defense guide](docs/operations_and_defense.md). The [durable-queue benchmark](docs/queue_performance.md) now includes 20 runs / 11,000 calls, five repetitions per configuration, and confidence intervals. At 1,000 calls, one/four workers averaged 83.8/68.1 calls per second including persisted results. The earlier engine 1.1 measurements below are retained as historical baselines, not relabeled as engine 1.2 performance.
+
 ```sh
 python -m pip install -r requirements.txt
 python -m pytest
@@ -137,7 +139,7 @@ Research influences and verified primary links are in [the literature review](do
 
 Backend exports can be signed with `python -m src.ingestion.signatures --input events.json --output events.sig.json --key-env VOICEGUARD_BACKEND_KEY`. Audit them with `--trusted-events events.json --events-signature events.sig.json --key-env VOICEGUARD_BACKEND_KEY`. The environment variable supplies a secret of at least 32 bytes; verification covers exact file bytes before parsing. A valid signature establishes integrity, not the truth of every logged assertion. See the input contract for key and scope semantics.
 
-`.github/workflows/ci.yml` pins action commits and defines Windows/Linux tests plus a Docker build. `python scripts/check_submission.py` verifies the required files, eight write-up sections, metadata, and 800-word limit. Remote CI execution remains pending until GitHub publication.
+`.github/workflows/ci.yml` pins action commits and defines Windows/Linux tests plus a Docker build. `python scripts/check_submission.py` verifies the required files, eight write-up sections, metadata, and 800-word limit. Hosted Windows 2022, Ubuntu 24.04 and Docker checks have passed. See the repository Actions tab and the validation record for the tested commit; final packaging preserves an exact source SHA.
 
 
 ## Engine 1.2: assurance, durable operation and reviewer evidence

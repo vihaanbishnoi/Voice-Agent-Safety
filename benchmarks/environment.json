@@ -1,0 +1,13 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+  "physical_cores": 10,
+  "logical_processors": 12,
+  "total_physical_memory_bytes": 16806252544,
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "ollama": "0.17.1",
+  "model": "Qwen3 4B Q4_K_M",
+  "inference": "CPU",
+  "storage": "Local Windows disk; device model not recorded",
+  "note": "Hardware inventory captured after the runs. Model evaluation shared the host with development activity; repeated queue runs executed without simultaneous model inference."
+}

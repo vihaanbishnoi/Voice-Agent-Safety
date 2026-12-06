@@ -28,8 +28,9 @@ def main():
             )
 
         def worker():
-            while work_once(q, policy):
-                pass
+            with q.worker_connection():
+                while work_once(q, policy):
+                    pass
 
         with ThreadPoolExecutor(max_workers=2) as executor:
             tasks = [executor.submit(worker) for _ in range(2)]

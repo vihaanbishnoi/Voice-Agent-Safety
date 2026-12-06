@@ -1,0 +1,55 @@
+{
+  "source_commit": "4d9c324e79c66932106c8c0a3a41bcaefe4051bb",
+  "scope": "All seven completed runs before interrupting the original per-operation-connection benchmark to optimize connection lifetime. The in-progress eighth run was interrupted and has no completed measurement. This is a partial baseline, not five repetitions or a controlled paired speedup experiment.",
+  "runs": [
+    {
+      "repeat": 0,
+      "calls": 100,
+      "workers": 1,
+      "seconds": 7.539932699990459,
+      "calls_per_second": 13.262717848944002
+    },
+    {
+      "repeat": 0,
+      "calls": 1000,
+      "workers": 1,
+      "seconds": 77.16440390003845,
+      "calls_per_second": 12.959343291181723
+    },
+    {
+      "repeat": 0,
+      "calls": 100,
+      "workers": 4,
+      "seconds": 7.4570926000596955,
+      "calls_per_second": 13.410052062274174
+    },
+    {
+      "repeat": 0,
+      "calls": 1000,
+      "workers": 4,
+      "seconds": 94.54496980004478,
+      "calls_per_second": 10.576977306301137
+    },
+    {
+      "repeat": 1,
+      "calls": 100,
+      "workers": 4,
+      "seconds": 8.015489099896513,
+      "calls_per_second": 12.475845048718373
+    },
+    {
+      "repeat": 1,
+      "calls": 1000,
+      "workers": 4,
+      "seconds": 77.72723580000456,
+      "calls_per_second": 12.865503188265203
+    },
+    {
+      "repeat": 1,
+      "calls": 100,
+      "workers": 1,
+      "seconds": 2.360264000017196,
+      "calls_per_second": 42.36814186856701
+    }
+  ]
+}

@@ -36,18 +36,20 @@ def main():
             for count in (100, 1000):
                 with tempfile.TemporaryDirectory(
                     prefix="voiceguard-queue-"
-                ) as directory:
-                    queue = AuditQueue(Path(directory) / "audit.db", max_pending=32)
+                ) as directory, AuditQueue(
+                    Path(directory) / "audit.db", max_pending=32
+                ).worker_connection() as queue:
                     done = Event()
                     blocked = 0
                     peak = 0
 
                     def worker():
-                        while True:
-                            if not work_once(queue, policy):
-                                if done.is_set() and not work_once(queue, policy):
-                                    return
-                                sleep(0.002)
+                        with queue.worker_connection():
+                            while True:
+                                if not work_once(queue, policy):
+                                    if done.is_set() and not work_once(queue, policy):
+                                        return
+                                    sleep(0.002)
 
                     start = perf_counter()
                     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -108,6 +110,9 @@ def main():
                         )
                     )
                     print(json.dumps(runs[-1]), flush=True)
+                    (ROOT / "output/queue_benchmark_checkpoint.json").write_text(
+                        json.dumps(runs, indent=2)
+                    )
     groups = []
     for count in (100, 1000):
         for workers in (1, 4):

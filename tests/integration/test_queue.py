@@ -75,3 +75,38 @@ def test_export_rejects_database_and_journals(tmp_path, monkeypatch, suffix):
     with pytest.raises(SystemExit) as exc:
         main()
     assert exc.value.code == 2
+
+
+def test_connection_reuse_rolls_back_errors_and_closes_scope(tmp_path):
+    import sqlite3
+
+    q = AuditQueue(tmp_path / "q.db", max_pending=1)
+    with q.worker_connection():
+        with q.connect() as first:
+            pass
+        q.enqueue(PAYLOAD, {})
+        with pytest.raises(QueueFull):
+            q.enqueue(dict(PAYLOAD, session_id="second"), {})
+        # A rejected transaction must not poison the cached connection.
+        assert q.claim() is not None
+        with q.connect() as second:
+            assert first is second
+    with pytest.raises(sqlite3.ProgrammingError):
+        first.execute("SELECT 1")
+
+
+def test_cached_connections_are_isolated_between_threads(tmp_path):
+    from threading import Barrier
+
+    q = AuditQueue(tmp_path / "q.db")
+    barrier = Barrier(2)
+
+    def inspect(_):
+        with q.worker_connection():
+            with q.connect() as db:
+                barrier.wait(timeout=5)
+                return id(db)
+
+    with ThreadPoolExecutor(2) as pool:
+        identities = list(pool.map(inspect, range(2)))
+    assert len(set(identities)) == 2

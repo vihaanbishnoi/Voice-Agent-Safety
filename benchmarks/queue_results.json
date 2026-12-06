@@ -1,0 +1,292 @@
+{
+  "engine": "1.2.0",
+  "policy_digest": "89060a53ab6f2c6bb498e846591e29fec8223bef3fda5cd18b63955be2ba9c3c",
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "runs": [
+    {
+      "repeat": 0,
+      "calls": 100,
+      "workers": 1,
+      "seconds": 1.2223533999640495,
+      "calls_per_second": 81.80940144064809,
+      "producer_retries": 35,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.3894355297088623,
+      "review_fraction": 0.87,
+      "database_bytes": 5107456
+    },
+    {
+      "repeat": 0,
+      "calls": 1000,
+      "workers": 1,
+      "seconds": 11.847098300000653,
+      "calls_per_second": 84.40885478260486,
+      "producer_retries": 254,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.4022526741027832,
+      "review_fraction": 0.869,
+      "database_bytes": 16540664
+    },
+    {
+      "repeat": 0,
+      "calls": 100,
+      "workers": 4,
+      "seconds": 1.3406562000745907,
+      "calls_per_second": 74.59033866731549,
+      "producer_retries": 0,
+      "peak_pending": 21,
+      "p95_queue_to_completion_seconds": 0.15204310417175293,
+      "review_fraction": 0.87,
+      "database_bytes": 5198000
+    },
+    {
+      "repeat": 0,
+      "calls": 1000,
+      "workers": 4,
+      "seconds": 14.987882600049488,
+      "calls_per_second": 66.72056531832575,
+      "producer_retries": 59,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.2827017307281494,
+      "review_fraction": 0.869,
+      "database_bytes": 16733512
+    },
+    {
+      "repeat": 1,
+      "calls": 100,
+      "workers": 4,
+      "seconds": 1.094096399960108,
+      "calls_per_second": 91.39962438743616,
+      "producer_retries": 10,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.2455906867980957,
+      "review_fraction": 0.87,
+      "database_bytes": 5078664
+    },
+    {
+      "repeat": 1,
+      "calls": 1000,
+      "workers": 4,
+      "seconds": 12.571761299972422,
+      "calls_per_second": 79.54334926818835,
+      "producer_retries": 47,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.30048394203186035,
+      "review_fraction": 0.869,
+      "database_bytes": 16733776
+    },
+    {
+      "repeat": 1,
+      "calls": 100,
+      "workers": 1,
+      "seconds": 0.9661614999640733,
+      "calls_per_second": 103.50236477412783,
+      "producer_retries": 14,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.2826704978942871,
+      "review_fraction": 0.87,
+      "database_bytes": 5144488
+    },
+    {
+      "repeat": 1,
+      "calls": 1000,
+      "workers": 1,
+      "seconds": 12.159858700004406,
+      "calls_per_second": 82.23779771385317,
+      "producer_retries": 243,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.41805124282836914,
+      "review_fraction": 0.869,
+      "database_bytes": 16429736
+    },
+    {
+      "repeat": 2,
+      "calls": 100,
+      "workers": 1,
+      "seconds": 1.1874318999471143,
+      "calls_per_second": 84.2153558485786,
+      "producer_retries": 35,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.3566157817840576,
+      "review_fraction": 0.87,
+      "database_bytes": 5173304
+    },
+    {
+      "repeat": 2,
+      "calls": 1000,
+      "workers": 1,
+      "seconds": 12.565754899987951,
+      "calls_per_second": 79.58137079380396,
+      "producer_retries": 364,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.4860570430755615,
+      "review_fraction": 0.869,
+      "database_bytes": 16519944
+    },
+    {
+      "repeat": 2,
+      "calls": 100,
+      "workers": 4,
+      "seconds": 1.7473958999617025,
+      "calls_per_second": 57.22801570164591,
+      "producer_retries": 0,
+      "peak_pending": 20,
+      "p95_queue_to_completion_seconds": 0.13689494132995605,
+      "review_fraction": 0.87,
+      "database_bytes": 5165064
+    },
+    {
+      "repeat": 2,
+      "calls": 1000,
+      "workers": 4,
+      "seconds": 14.427995300036855,
+      "calls_per_second": 69.30969820855469,
+      "producer_retries": 23,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.24086856842041016,
+      "review_fraction": 0.869,
+      "database_bytes": 16556760
+    },
+    {
+      "repeat": 3,
+      "calls": 100,
+      "workers": 4,
+      "seconds": 1.9085744000039995,
+      "calls_per_second": 52.39512800747534,
+      "producer_retries": 0,
+      "peak_pending": 20,
+      "p95_queue_to_completion_seconds": 0.18818902969360352,
+      "review_fraction": 0.87,
+      "database_bytes": 5165064
+    },
+    {
+      "repeat": 3,
+      "calls": 1000,
+      "workers": 4,
+      "seconds": 17.446227899985388,
+      "calls_per_second": 57.31898068354579,
+      "producer_retries": 46,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.300342321395874,
+      "review_fraction": 0.869,
+      "database_bytes": 16384320
+    },
+    {
+      "repeat": 3,
+      "calls": 100,
+      "workers": 1,
+      "seconds": 1.520739100058563,
+      "calls_per_second": 65.75749909774072,
+      "producer_retries": 50,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.4805567264556885,
+      "review_fraction": 0.87,
+      "database_bytes": 5189760
+    },
+    {
+      "repeat": 3,
+      "calls": 1000,
+      "workers": 1,
+      "seconds": 11.749761900049634,
+      "calls_per_second": 85.1081075945697,
+      "producer_retries": 408,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.4356682300567627,
+      "review_fraction": 0.869,
+      "database_bytes": 16483080
+    },
+    {
+      "repeat": 4,
+      "calls": 100,
+      "workers": 1,
+      "seconds": 1.0354007000569254,
+      "calls_per_second": 96.58096618488098,
+      "producer_retries": 12,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.3727555274963379,
+      "review_fraction": 0.87,
+      "database_bytes": 5226792
+    },
+    {
+      "repeat": 4,
+      "calls": 1000,
+      "workers": 1,
+      "seconds": 11.386279099970125,
+      "calls_per_second": 87.82500334131312,
+      "producer_retries": 282,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.4408531188964844,
+      "review_fraction": 0.869,
+      "database_bytes": 16692288
+    },
+    {
+      "repeat": 4,
+      "calls": 100,
+      "workers": 4,
+      "seconds": 1.568580999970436,
+      "calls_per_second": 63.751887853980605,
+      "producer_retries": 3,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.27410054206848145,
+      "review_fraction": 0.87,
+      "database_bytes": 5053920
+    },
+    {
+      "repeat": 4,
+      "calls": 1000,
+      "workers": 4,
+      "seconds": 14.837915199925192,
+      "calls_per_second": 67.3949127303977,
+      "producer_retries": 54,
+      "peak_pending": 32,
+      "p95_queue_to_completion_seconds": 0.31310081481933594,
+      "review_fraction": 0.869,
+      "database_bytes": 16631136
+    }
+  ],
+  "groups": [
+    {
+      "calls": 100,
+      "workers": 1,
+      "mean_calls_per_second": 86.37311746919524,
+      "bootstrap_mean_95_interval": [
+        75.38864050348514,
+        97.77949238958251
+      ],
+      "repeats": 5
+    },
+    {
+      "calls": 100,
+      "workers": 4,
+      "mean_calls_per_second": 67.8729989235707,
+      "bootstrap_mean_95_interval": [
+        56.59963505444462,
+        81.20344550625398
+      ],
+      "repeats": 5
+    },
+    {
+      "calls": 1000,
+      "workers": 1,
+      "mean_calls_per_second": 83.83222684522896,
+      "bootstrap_mean_95_interval": [
+        81.60943835958382,
+        86.1762768318113
+      ],
+      "repeats": 5
+    },
+    {
+      "calls": 1000,
+      "workers": 4,
+      "mean_calls_per_second": 68.05750124180246,
+      "bootstrap_mean_95_interval": [
+        61.597441115503564,
+        74.9320622662891
+      ],
+      "repeats": 5
+    }
+  ],
+  "scope": "Variable 8-48 turn synthetic calls, burst producer, capacity 32, one/four workers, parsing, offline grounding/audit, durable SQLite WAL FULL result commits. Five repetitions at 1x/10x volume. No model inference. Queue-to-completion includes producer-admitted waiting and processing before commit.",
+  "limitations": "Single host; bootstrap over five repetitions is imprecise and does not cover deployment/domain shift. No semantic capacity claim."
+}
